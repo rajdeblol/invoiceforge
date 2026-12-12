@@ -4,3 +4,7 @@ node_modules/
 out/
 cache/
 .next/
+.vercel
+
+*.tsbuildinfo
+broadcast/

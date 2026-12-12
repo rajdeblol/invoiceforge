@@ -1,9 +1,15 @@
-# InvoiceForge build status
+# InvoiceForge status
 
-Phase 0 completed with two official broadcast challenge runs and the successful B control. Exact-budget and plus-one policy eth_call results are PRE_BROADCAST and use gasLimit=1. These establish the policy comparison, with no claim of native transaction acceptance.
+Deployed on Atlantic. See deployments.json for exact contract addresses and confirmed deployment/configuration receipts.
 
-Implemented InvoiceEscrow and InvoiceForgeSponsor. Four Foundry tests pass for milestone lifecycle, cancellation protection, quota isolation, cooldown, fee and gas caps, caller matching and ERC-165 identifiers.
+Completed: Phase 0 isolation and ledger boundary runs, Account B control, exact-budget and plus-one policy probes, escrow lifecycle logic, sponsor policy, SDK signing and preflight, wallet dashboard, independent receipt verifier and submission evidence package.
 
-The initial dashboard supports wallet connection, loading existing invoice records and self-paid invoice creation after simulation. Its production build passes.
+Verified: four Foundry tests, production build and live verification of three official Phase 0 receipts.
 
-Pending work includes guardedSend integration, escrow action controls, full fee attribution, live token selection and funding, deployment, source verification, live sponsored invoice evidence and submission documentation. InvoiceForge is not submission-ready.
+Blocked: native custom-sponsor invoice creation received TX_SPONSOR_BELOW_WATER_LEVEL (164). The locked vault has 0.005 native test tokens. No invoice lifecycle receipt is claimed. Network funding eligibility must be met before that lifecycle can be exercised.
+
+Explorer source verification is pending because the attempted public API path returned 404. A supported explorer verification endpoint or organizer tooling is required.
+
+The deployed asset is InvoiceForge Test USD (tUSD). It is a permissionless test token, with no redemption value. It is not Circle USDC.
+
+Dashboard wallet operations require raw eth_sign support. Wallets that prefix or refuse raw digest signatures get an error and should use a local signer through the SDK.
