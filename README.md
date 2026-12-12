@@ -29,3 +29,9 @@ USDC can be configured by deploying InvoiceEscrow with a known token address. Th
 contracts contains escrow, sponsor and the test token. sdk contains the codec, preflight, guarded submission and fee evidence helpers. app contains the Next.js dashboard. docs/evidence contains Phase 0 receipts and block-specific quota snapshots. scripts/verify-evidence.mjs checks existing evidence without keys.
 
 No optional voucher or external organizer allowlist approval is claimed. Source verification and full sponsored invoice receipts remain pending.
+
+## Deployment and local signer
+
+Compile with forge build, then set PRIVATE_KEY_A and PRIVATE_KEY_B locally and run node scripts/deploy.mjs. The script writes deployments.json as it progresses and resumes completed deployments. A and B pay normal deployment gas; policy allocations do not provide registry funding. The pool must separately meet the network water level.
+
+For wallets lacking native signing support, create a JSON request with sponsor, target and data, set INVOICEFORGE_SIGNER_KEY locally and run npx tsx scripts/send.ts request.json. The same guardedSend path is used by the dashboard. Inspect an unresolved transaction hash before attempting a retry.
