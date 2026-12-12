@@ -13,3 +13,5 @@ Explorer source verification is pending because the attempted public API path re
 The deployed asset is InvoiceForge Test USD (tUSD). It is a permissionless test token, with no redemption value. It is not Circle USDC.
 
 Dashboard wallet operations require raw eth_sign support. Wallets that prefix or refuse raw digest signatures get an error and should use a local signer through the SDK.
+
+Self-paid create → fund → deliver → approve → release → cancel-remainder lifecycle now has confirmed Atlantic receipts. Explorer form was prepared with exact Standard JSON compiler inputs. Source creation bytecode plus constructor arguments match both canonical deployment transactions. Terms acceptance confirmation is pending.

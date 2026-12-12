@@ -35,3 +35,9 @@ No optional voucher or external organizer allowlist approval is claimed. Source 
 Compile with forge build, then set PRIVATE_KEY_A and PRIVATE_KEY_B locally and run node scripts/deploy.mjs. The script writes deployments.json as it progresses and resumes completed deployments. A and B pay normal deployment gas; policy allocations do not provide registry funding. The pool must separately meet the network water level.
 
 For wallets lacking native signing support, create a JSON request with sponsor, target and data, set INVOICEFORGE_SIGNER_KEY locally and run npx tsx scripts/send.ts request.json. The same guardedSend path is used by the dashboard. Inspect an unresolved transaction hash before attempting a retry.
+
+## How to reproduce the escrow lifecycle
+
+Use a creator and a distinct client on Atlantic. Enter the deployed escrow and sponsor from deployments.json. The client calls tUSD.mint and approves the escrow for the invoice total. Create an invoice with two milestones, fund from the client, deliver from the creator, approve from the client and release to the creator. Cancel the remaining undelivered milestone to check its refund.
+
+The confirmed reference lifecycle currently uses ordinary sender-paid transactions because the sponsor vault is under the native funding threshold. All six hashes and exact quota snapshots are in docs/SUBMISSION_PROOF.md. Verify them against Atlantic receipts without wallet credentials. Gasless reproduction uses guardedSend after the pool funding requirement is satisfied.

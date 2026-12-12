@@ -17,3 +17,22 @@ The custom pool has 0.005 native test tokens locked. The native invoice creation
 Explorer verification was attempted against the public explorer API path. The endpoint returned HTTP 404. Published source verification remains pending. The compiled ABI and source are included for independent checks.
 
 This package still requires a funded custom pool, sponsored invoice lifecycle receipts and explorer source verification before final submission.
+
+## Confirmed invoice lifecycle (self-paid)
+
+This run exercises the deployed InvoiceEscrow using tUSD. These receipts prove application behavior with sender-paid gas. Native custom-sponsor lifecycle evidence remains pending pool funding.
+
+| Step | Evidence | Hash | Actual gas fee (wei) | Sponsor credit |
+|---|---|---|---|---|
+| create | ON_CHAIN / SELF_PAID | [0x0a0aebf9daaa228ff2b989854db7bd44d36a1ffb5ac77332971b64cafadf13d7](https://atlantic.pharosscan.xyz/tx/0x0a0aebf9daaa228ff2b989854db7bd44d36a1ffb5ac77332971b64cafadf13d7) | 233558000000000 | 10000000000000000 → 10000000000000000 |
+| fund | ON_CHAIN / SELF_PAID | [0x9afffcd03506e6796bd6750a96870001caaaa67df11ccf176f8f6836b136cd10](https://atlantic.pharosscan.xyz/tx/0x9afffcd03506e6796bd6750a96870001caaaa67df11ccf176f8f6836b136cd10) | 89775000000000 | 10000000000000000 → 10000000000000000 |
+| deliver | ON_CHAIN / SELF_PAID | [0x7d1f57929f807d0cabdb4a7fb7cbc0973a9f73d7bf204d57b156f91eaac58558](https://atlantic.pharosscan.xyz/tx/0x7d1f57929f807d0cabdb4a7fb7cbc0973a9f73d7bf204d57b156f91eaac58558) | 52237000000000 | 10000000000000000 → 10000000000000000 |
+| approve | ON_CHAIN / SELF_PAID | [0x83cbd8155db28f8d924613d27db11c88453cad19e53c3d6c0cfb64594df3fb45](https://atlantic.pharosscan.xyz/tx/0x83cbd8155db28f8d924613d27db11c88453cad19e53c3d6c0cfb64594df3fb45) | 35104000000000 | 10000000000000000 → 10000000000000000 |
+| release | ON_CHAIN / SELF_PAID | [0x2db7aed54a16435f5a42899edac38aff9b72da978fa13d3b29bf2adfd3ddbc6f](https://atlantic.pharosscan.xyz/tx/0x2db7aed54a16435f5a42899edac38aff9b72da978fa13d3b29bf2adfd3ddbc6f) | 74461000000000 | 10000000000000000 → 10000000000000000 |
+| cancel remainder | ON_CHAIN / SELF_PAID | [0xc5b74a1392c0d2596bba931123ab162c873b25686685404ce89c65a90b291ad5](https://atlantic.pharosscan.xyz/tx/0xc5b74a1392c0d2596bba931123ab162c873b25686685404ce89c65a90b291ad5) | 63088000000000 | 10000000000000000 → 10000000000000000 |
+
+The sender paid the execution fee. The custom sponsor credit remained unchanged at every step. Receipt objects, sender balance snapshots and before/after sponsor credit are in docs/evidence/invoice-selfpaid-lifecycle.json.
+
+## ChallengeSponsor scope
+
+Live allowedTarget is 0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983 and allowedSelector is 0xa444f5e9 (run(uint256)). InvoiceEscrow operations are outside that policy. No invoice transaction was broadcast through ChallengeSponsor.
