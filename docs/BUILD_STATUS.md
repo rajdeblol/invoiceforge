@@ -4,7 +4,7 @@ Deployed on Atlantic. See deployments.json for exact contract addresses and conf
 
 Completed: Phase 0 isolation and ledger boundary runs, Account B control, exact-budget and plus-one policy probes, escrow lifecycle logic, sponsor policy, SDK signing and preflight, wallet dashboard, independent receipt verifier and submission evidence package.
 
-Verified: four Foundry tests, production build and live verification of three official Phase 0 receipts.
+Verified: four Foundry tests and five SDK tests, production build and live verification of three official Phase 0 receipts.
 
 Blocked: native custom-sponsor invoice creation received TX_SPONSOR_BELOW_WATER_LEVEL (164). The locked vault has 0.005 native test tokens. No invoice lifecycle receipt is claimed. Network funding eligibility must be met before that lifecycle can be exercised.
 
