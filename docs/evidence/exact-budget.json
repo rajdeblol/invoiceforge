@@ -1,0 +1,18 @@
+{
+  "label": "PRE_BROADCAST",
+  "block": 34510766,
+  "sender": "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+  "budgetWei": "18500000000000000",
+  "gasLimit": "1",
+  "exact": [
+    "0",
+    "18500000000000000",
+    "18500000000000000"
+  ],
+  "plusOne": [
+    "9",
+    "18500000000000001",
+    "18500000000000000"
+  ],
+  "scope": "Policy eth_call only. Gas limit 1 cannot execute a transaction. This establishes policy comparison, not native transaction acceptance."
+}
