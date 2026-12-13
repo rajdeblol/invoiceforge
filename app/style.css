@@ -821,3 +821,565 @@ details p {
     animation: none;
   }
 }
+:root {
+  --bg: #090e12;
+  --surface: #10181e;
+  --raised: #172328;
+  --line: #243139;
+  --muted: #a0afb8;
+  --accent: #78edc2;
+  --text: #f4f7f8;
+}
+body {
+  background: radial-gradient(ellipse at 55% -45%, #14332f55, transparent 68%);
+  min-height: 100vh;
+}
+main {
+  padding-top: 0;
+  max-width: 1210px;
+}
+.mast-inner {
+  padding: 21px 0;
+  max-width: none;
+}
+.brand,
+.network-id,
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand svg,
+.kicker,
+.features small,
+.invoice-card b {
+  color: var(--accent);
+}
+.network-id {
+  margin-left: auto;
+  margin-right: 12px;
+  font: 600 12px "Manrope Variable";
+}
+.network-id:before {
+  content: "";
+  background: var(--accent);
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #74e4be12;
+}
+.product-tabs {
+  margin: 0 0 32px;
+  gap: clamp(16px, 3.6vw, 52px);
+}
+.product-tabs button {
+  gap: 9px;
+  font-size: 14px;
+  padding: 15px 0 19px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.product-tabs button[aria-current="page"],
+.product-tabs button:hover {
+  color: var(--accent);
+}
+button {
+  transition:
+    transform 0.18s,
+    background 0.2s,
+    color 0.2s,
+    filter 0.2s;
+}
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+button.quiet:hover {
+  background: #ffffff0a;
+}
+.notice {
+  position: fixed;
+  bottom: 24px;
+  right: max(16px, calc((100vw - 1150px) / 2));
+  z-index: 5;
+  width: min(435px, calc(100vw - 32px));
+  box-shadow: 0 14px 50px #0008;
+  animation: arrive 0.24s ease-out;
+}
+.screen,
+.explain span {
+  animation: arrive 0.32s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #28423f;
+  border-radius: 22px;
+  background: linear-gradient(108deg, #101b21 5%, #0e1d22 44%, #0b302d);
+  padding: clamp(32px, 4.3vw, 62px);
+}
+.art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 51%;
+  z-index: -1;
+}
+.mesh {
+  mask-image: radial-gradient(ellipse, #000 30%, transparent 73%);
+}
+.hover-sheet {
+  animation: float 6s ease-in-out infinite;
+}
+.seal {
+  filter: drop-shadow(-5px 10px 12px #021e20a6);
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.kicker,
+.caption,
+.features small,
+.explain b {
+  font: 400 11px "IBM Plex Mono";
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.pitch h1 {
+  font-size: clamp(42px, 5.25vw, 74px);
+  line-height: 1.04;
+  font-weight: 720;
+  letter-spacing: -0.062em;
+  margin: 20px 0;
+}
+em {
+  font-style: normal;
+  color: var(--accent);
+}
+.pitch p {
+  font-size: 16px;
+  max-width: min(46%, 440px);
+  color: #bdcace;
+}
+.pitch .actions {
+  margin: 28px 0 13px;
+}
+.pitch button {
+  padding: 13px 21px;
+  font-size: 14px;
+}
+.pitch .quiet {
+  border-color: #39494f;
+}
+small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.journey {
+  margin: 34px 0 24px;
+}
+.journey .sectionhead {
+  align-items: center;
+  flex-direction: row;
+  margin-bottom: 15px;
+}
+.track,
+.explain,
+.review,
+.features article,
+.allowance,
+.judge-panel > section {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+}
+.track {
+  display: flex;
+  border-radius: 16px 16px 0 0;
+  padding: 14px;
+}
+.track button {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  justify-content: flex-start;
+  padding: 15px;
+  gap: 13px;
+  font-size: 16px;
+  border-radius: 11px;
+}
+.track button > svg,
+.review > svg:last-child {
+  margin-left: auto;
+  color: #687981;
+}
+.track button:last-child {
+  flex: 0.82;
+}
+.track i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #1c282f;
+  color: #bfd0d8;
+}
+.track button[aria-pressed="true"] i {
+  background: #20463e;
+  color: var(--accent);
+}
+.track button[aria-pressed="true"],
+.track button:hover,
+.review:hover {
+  color: var(--accent);
+  background: #142724;
+}
+.track small,
+.review small {
+  display: block;
+  font-weight: 500;
+}
+.explain {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 17px 29px;
+  font-size: 14px;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  background: #0e161b;
+  color: #c9d4da;
+}
+.explain b {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.review {
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  padding: 20px 26px;
+  font-size: 15px;
+}
+.review svg:first-child {
+  color: var(--accent);
+  width: 24px;
+  height: 24px;
+}
+.intro {
+  margin: 34px 0;
+}
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 24px 0;
+}
+.features article,
+.allowance,
+.judge-panel > section {
+  padding: 26px;
+  min-width: 0;
+}
+.features h3,
+.allowance h3 {
+  margin: 12px 0 6px;
+}
+.features p,
+.allowance p,
+.judge-panel p {
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.allowance h2,
+.allowance p {
+  margin-bottom: 15px;
+}
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.alertbar {
+  border-left: 3px solid #f4c078;
+  background: #2b251c;
+  padding: 15px 20px;
+  color: #ffda9e;
+  border-radius: 4px 10px 10px 4px;
+  font-size: 14px;
+}
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 1.2fr 0.75fr 1.45fr 1.45fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.ledgerRow .badge {
+  justify-self: start;
+}
+.caption {
+  font-size: 10px;
+  color: var(--muted);
+}
+.judge-panel details {
+  margin-top: 20px;
+}
+.judge-panel > section > p {
+  max-width: none;
+}
+.judge-panel .workbench,
+.workbench form {
+  min-width: 0;
+}
+.skeleton {
+  padding: 36px;
+  background: linear-gradient(
+    110deg,
+    var(--surface) 30%,
+    #253336 50%,
+    var(--surface) 70%
+  );
+  background-size: 250% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 14px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -250% 0;
+  }
+}
+@media (max-width: 1000px) {
+  .track button > svg {
+    display: none;
+  }
+  .track button {
+    padding: 10px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .product-tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .product-tabs button {
+    font-size: 12px;
+  }
+  .ledgerRow {
+    font-size: 12px;
+  }
+  .ledgerRow.caption {
+    font-size: 9px;
+  }
+}
+@media (max-width: 830px) {
+  .track button,
+  .track button:last-child {
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    padding: 9px 0;
+  }
+  .track small {
+    font-size: 10px;
+  }
+  .product-tabs button svg {
+    display: none;
+  }
+  .ledgerRow {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .ledgerRow.caption {
+    display: none;
+  }
+  .ledgerRow span:nth-child(3):before {
+    content: "Budget  ";
+  }
+  .ledgerRow span:nth-child(3),
+  .ledgerRow span:nth-child(4) {
+    grid-column: 1/-1;
+    color: var(--muted);
+  }
+  .ledgerRow a {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .pitch p {
+    font-size: 14px;
+  }
+  .pitch button {
+    padding: 10px;
+  }
+}
+@media (max-width: 680px) {
+  main {
+    padding: 0 16px 48px;
+  }
+  .mast-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 0 10px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 25px;
+  }
+  .mast-inner button {
+    padding: 8px 11px;
+    min-height: 38px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .mast-inner .actions {
+    font-size: 11px;
+  }
+  .network-id {
+    order: 3;
+    font-size: 10px;
+    width: 100%;
+    margin: 2px 4px;
+  }
+  .product-tabs {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 18px;
+    margin-bottom: 20px;
+  }
+  .product-tabs button {
+    padding: 8px 0;
+    min-height: 36px;
+  }
+  .hero {
+    padding: 25px 21px 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pitch h1 {
+    font-size: clamp(34px, 9.7vw, 54px);
+    margin: 14px 0;
+  }
+  .pitch p {
+    max-width: 100%;
+  }
+  .pitch .actions {
+    margin: 19px 0 9px;
+    gap: 8px;
+  }
+  .pitch button {
+    font-size: 12px;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .pitch small {
+    font-size: 11px;
+    display: block;
+  }
+  .art {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: 205px;
+    margin: 2px auto 5px;
+  }
+  .journey {
+    margin-top: 24px;
+  }
+  .journey h2 {
+    font-size: 17px;
+  }
+  .journey .text-link {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .track {
+    padding: 7px 4px;
+  }
+  .track button {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .track i {
+    width: 32px;
+    height: 32px;
+  }
+  .track small {
+    display: none;
+  }
+  .explain {
+    padding: 15px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
+  .features article,
+  .allowance,
+  .judge-panel > section {
+    padding: 18px;
+  }
+  .ledgerRow a {
+    grid-row: 4;
+    grid-column: 1;
+  }
+  .ledgerRow strong {
+    font-size: 13px;
+  }
+  .intro {
+    margin: 24px 0;
+  }
+  .review {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.setup {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.screen {
+  animation-name: enterScreen;
+}
+@keyframes enterScreen {
+  from {
+    opacity: 0.85;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
