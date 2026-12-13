@@ -14,7 +14,7 @@ The custom pool has 0.005 native test tokens locked. The native invoice creation
 
 ## Verification status
 
-Explorer verification was attempted against the public explorer API path. The endpoint returned HTTP 404. Published source verification remains pending. The compiled ABI and source are included for independent checks.
+Both contracts were submitted through the official explorer UI using Solidity 0.8.24+commit.e11b9ed9, optimizer 200 runs, Paris EVM and exact Standard JSON source. The UI POST failed with Failed to fetch. Direct API multipart submissions returned HTTP 403. Source verification remains pending. Creation bytecode and ABI-encoded constructor arguments independently match the canonical deployment transactions. Responses and input bundles are in verification/.
 
 This package still requires a funded custom pool, sponsored invoice lifecycle receipts and explorer source verification before final submission.
 

@@ -13,3 +13,14 @@ for(const key of ['aRevertStep','aDirectWillPayStep','bControlStep']){
  if(fee!==BigInt(expected.actualGasFeeWei))throw Error('Fee mismatch');
  console.log(key,expected.txHash,fee.toString(),'ON_CHAIN');
 }
+
+const lifecycle=JSON.parse(readFileSync('docs/evidence/invoice-selfpaid-lifecycle.json'));
+for(const entry of lifecycle){
+ const receipt=await call('eth_getTransactionReceipt',[entry.hash]);
+ const tx=await call('eth_getTransactionByHash',[entry.hash]);
+ if(!receipt||BigInt(receipt.status)!==1n||BigInt(tx.type)===83n)throw Error('Expected successful self-paid transaction');
+ const block=await call('eth_getBlockByNumber',[receipt.blockNumber,false]);
+ if(receipt.blockHash!==block.hash||block.transactions[Number(BigInt(receipt.transactionIndex))]!==entry.hash)throw Error('Noncanonical invoice receipt');
+ if(entry.actualFeeWei&&BigInt(receipt.gasUsed)*BigInt(receipt.effectiveGasPrice)!==BigInt(entry.actualFeeWei))throw Error('Invoice fee mismatch');
+ console.log(entry.label,entry.hash,'ON_CHAIN / SELF_PAID');
+}

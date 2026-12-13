@@ -14,4 +14,4 @@ The deployed asset is InvoiceForge Test USD (tUSD). It is a permissionless test 
 
 Dashboard wallet operations require raw eth_sign support. Wallets that prefix or refuse raw digest signatures get an error and should use a local signer through the SDK.
 
-Self-paid create → fund → deliver → approve → release → cancel-remainder lifecycle now has confirmed Atlantic receipts. Explorer form was prepared with exact Standard JSON compiler inputs. Source creation bytecode plus constructor arguments match both canonical deployment transactions. Terms acceptance confirmation is pending.
+Self-paid create → fund → deliver → approve → release → cancel-remainder lifecycle now has confirmed Atlantic receipts. Explorer form was prepared with exact Standard JSON compiler inputs. Source creation bytecode plus constructor arguments match both canonical deployment transactions. Terms acceptance was explicitly approved. Both browser submissions failed at the verification API with Failed to fetch. Direct multipart requests returned HTTP 403 Forbidden. Explorer verification remains pending a functioning supported submission path.
