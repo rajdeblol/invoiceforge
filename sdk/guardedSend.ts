@@ -40,6 +40,8 @@ export async function guardedSend(
   const receipt = await client.waitForTransactionReceipt({
     hash,
     timeout: 90000,
+  }).catch(() => {
+    throw Error("Confirmation unresolved. Check " + hash + " before retry.");
   });
   if (receipt.status !== "success")
     throw Error("Included application revert: " + hash);
