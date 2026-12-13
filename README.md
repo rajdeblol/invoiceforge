@@ -2,6 +2,12 @@
 
 Milestone escrow with a native Pharos sponsor, preflight guard and independently checkable challenge evidence.
 
+## Review without a wallet
+
+Open the [dashboard](https://invoiceforge-mu.vercel.app/) with your wallet disconnected and select **Watch replay**. Select any stage to pause and inspect its PharosScan receipt. Invoice #0001 moved 100 tUSD into escrow, released 40 tUSD and refunded 60 tUSD. The replay uses recorded transactions from `docs/evidence/invoice-selfpaid-lifecycle.json` and never requests a signature.
+
+The participants paid gas for this invoice. [Challenge evidence](https://invoiceforge-mu.vercel.app/#evidence) shows the separate sponsored control on the reference app and the quota boundary checks. [Quota & Sponsorship](https://invoiceforge-mu.vercel.app/#quota) reads the InvoiceForge pool on Atlantic.
+
 ## Run
 
 Install Node.js 22 and Foundry.

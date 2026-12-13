@@ -23,7 +23,8 @@ import {
 import { guardedSend } from "../sdk/guardedSend";
 import Evidence from "./Evidence";
 import { Pool } from "./Pool";
-import { Artwork, Guide, Journey, Icon, tabs, type Section } from "./Workspace";
+import { Monogram, Replay } from "./Replay";
+import { Guide, Icon, tabs, type Section } from "./Workspace";
 import deployment from "../deployments.json";
 import escrowAbi from "../sdk/InvoiceEscrow.json";
 import sponsorAbi from "../sdk/InvoiceForgeSponsor.json";
@@ -129,6 +130,7 @@ function friendly(error: unknown): Notice {
 export default function Page() {
   const quotaRequest = useRef(0);
   const [account, setAccount] = useState<Address>();
+  const [menu, setMenu] = useState(false);
   const [section, setSection] = useState<Section>("invoices");
   const [items, setItems] = useState<Invoice[]>([]);
   const [selected, setSelected] = useState<number>();
@@ -540,6 +542,7 @@ export default function Page() {
     };
   }, []);
   function go(next: Section) {
+    setMenu(false);
     if (busy) return;
     if (section !== next) window.history.pushState(null, "", "#" + next);
     setSection(next);
@@ -576,15 +579,48 @@ export default function Page() {
     <div className="product">
       <header className="mast-inner">
         <a className="brand" href="/">
-          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden>
-            <path
-              fill="currentColor"
-              d="M2 9 17 1l14 7-15 8zM2 13l14 7 10-5v6l-10 5L2 19zm0 10 10 5v4L2 27z"
-            />
-          </svg>
+          <Monogram />
           InvoiceForge
         </a>
-        <span className="network-id">Pharos Atlantic · 688689</span>
+        <button
+          className="menu"
+          aria-label={menu ? "Close menu" : "Open menu"}
+          aria-expanded={menu}
+          aria-controls="navigation"
+          onClick={() => setMenu(!menu)}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            aria-hidden
+          >
+            <path
+              d={menu ? "M4 4L18 18M4 18L18 4" : "M2 6H20M2 11H20M2 16H20"}
+            />
+          </svg>
+        </button>
+        <nav
+          id="navigation"
+          data-open={menu}
+          className="product-tabs"
+          aria-label="Workspace"
+        >
+          {tabs.map(([key, name, icon]) => (
+            <button
+              key={key}
+              aria-current={section === key ? "page" : undefined}
+              disabled={busy}
+              onClick={() => go(key)}
+            >
+              <Icon name={icon} />
+              {name}
+            </button>
+          ))}
+        </nav>
+
         {account ? (
           <div className="actions">
             <span>{short(account)}</span>
@@ -596,19 +632,6 @@ export default function Page() {
           connectButton
         )}
       </header>
-      <nav className="product-tabs" aria-label="Workspace">
-        {tabs.map(([key, name, icon]) => (
-          <button
-            key={key}
-            aria-current={section === key ? "page" : undefined}
-            disabled={busy}
-            onClick={() => go(key)}
-          >
-            <Icon name={icon} />
-            {name}
-          </button>
-        ))}
-      </nav>
       {notice && (
         <div
           className={"notice " + notice.kind}
@@ -669,45 +692,7 @@ export default function Page() {
           </div>
         )}
         {landing ? (
-          <>
-            <section className="hero">
-              <Artwork />
-              <div className="pitch">
-                <div className="kicker">
-                  <Icon name="proof" /> Milestone escrow
-                </div>
-                <h1>
-                  Get paid as you
-                  <br />
-                  <em>deliver work.</em>
-                </h1>
-                <p>
-                  Split invoices into milestones. Clients fund escrow upfront
-                  and release payment as they approve your work.
-                </p>
-                <div className="actions">
-                  {connectButton}
-                  <button className="quiet" onClick={() => go("evidence")}>
-                    View proofs <Icon name="arrow" />
-                  </button>
-                </div>
-                <small>
-                  Connect to create or manage invoices · Test payments in tUSD
-                </small>
-              </div>
-            </section>
-            <Journey go={go} />
-            <button className="review" onClick={() => go("evidence")}>
-              <Icon name="proof" />
-              <span>
-                Challenge evidence
-                <small>
-                  Explore gas fees, quota checks and payment receipts
-                </small>
-              </span>
-              <Icon name="arrow" />
-            </button>
-          </>
+          <Replay go={go} />
         ) : section === "guide" ? (
           <Guide go={go} />
         ) : section === "quota" ? (
@@ -1223,6 +1208,13 @@ export default function Page() {
           </section>
         )}
       </div>
+      <footer>
+        <span>Pharos Atlantic · 688689</span>
+        <span>Test payments in tUSD</span>
+        <button className="text-link" onClick={() => go("quota")}>
+          Sponsorship status <Icon name="arrow" />
+        </button>
+      </footer>
     </div>
   );
 }

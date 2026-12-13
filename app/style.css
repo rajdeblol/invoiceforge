@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --bg: #10151c;
   --surface: #171e28;
   --raised: #1d2733;
@@ -30,14 +30,14 @@ a {
   touch-action: manipulation;
 }
 a {
-  color: #c3ebd9;
+  color: #963711;
   text-underline-offset: 4px;
 }
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #c3ebd9;
+  outline: 2px solid #963711;
   outline-offset: 4px;
 }
 button {
@@ -46,7 +46,7 @@ button {
   border-radius: 8px;
   padding: 11px 17px;
   background: var(--accent);
-  color: #14281f;
+  color: white;
   font-weight: 750;
   font-size: 13px;
   display: inline-flex;
@@ -136,63 +136,6 @@ main {
   font-size: 11px;
   color: var(--muted);
   font-family: "IBM Plex Mono", monospace;
-}
-.product-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 36px;
-}
-.product-head p {
-  font-size: 14px;
-}
-.product-eyebrow {
-  font-size: 10px;
-  font-family: "IBM Plex Mono", monospace;
-  letter-spacing: 0.11em;
-  color: #b5c6d8;
-}
-.wallet-button {
-  flex-shrink: 0;
-}
-.product-tabs {
-  display: flex;
-  gap: 26px;
-  margin: 30px 0 0;
-  border-bottom: 1px solid var(--line);
-}
-.product-tabs button {
-  background: transparent;
-  color: var(--muted);
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
-  padding: 12px 0;
-  font-size: 13px;
-}
-.product-tabs button[aria-current="page"] {
-  color: var(--text);
-  border-bottom-color: var(--accent);
-}
-.quota-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 0 26px;
-  font-size: 12px;
-  color: var(--muted);
-  flex-wrap: wrap;
-}
-.quota-strip b {
-  font-weight: 650;
-  color: var(--text);
-  margin-left: 5px;
-}
-.quota-strip small {
-  font-size: 11px;
-}
-.test-note {
-  color: #b7c1cf;
 }
 .notice {
   display: flex;
@@ -369,16 +312,16 @@ main {
   letter-spacing: 0;
 }
 .badge.positive {
-  background: #224334;
-  color: #cef0de;
+  background: #e3f2e8;
+  color: #156038;
 }
 .badge.waiting {
-  background: #3e3523;
-  color: #f5dfad;
+  background: #fff2da;
+  color: #834112;
 }
 .badge.neutral {
-  background: #2a3441;
-  color: #ccd6e2;
+  background: #f0f0ee;
+  color: #545450;
 }
 .create-layout {
   display: grid;
@@ -404,9 +347,9 @@ label {
 }
 input,
 select {
-  background: #101720;
+  background: #faf9f6;
   color: var(--text);
-  border: 1px solid #46586b;
+  border: 1px solid #d0cfc9;
   border-radius: 7px;
   padding: 11px 12px;
   width: 100%;
@@ -416,7 +359,7 @@ select {
   font-size: 13px;
 }
 input::placeholder {
-  color: #91a0b3;
+  color: #757771;
 }
 input:hover {
   border-color: #8395a6;
@@ -522,7 +465,7 @@ input:hover {
   padding-top: 13px;
 }
 .timeline li.complete {
-  color: #c9f1dc;
+  color: #17623e;
   border-color: #88b99f;
 }
 .timeline span {
@@ -543,7 +486,7 @@ input:hover {
   border: 1px solid #527763;
   border-radius: 10px;
   padding: 22px;
-  background: #182b24;
+  background: #e4f3eb;
   margin: 20px 0 28px;
 }
 .funding-callout p {
@@ -572,7 +515,7 @@ input:hover {
 }
 .paid-note {
   font-size: 12px;
-  color: #bce5ca;
+  color: #1f6d49;
 }
 .cancel-section {
   margin-top: 30px;
@@ -652,7 +595,7 @@ pre {
   overflow-wrap: anywhere;
 }
 .problem {
-  color: #ffb8bc;
+  color: #ae3627;
   margin: 14px 0;
 }
 .muted {
@@ -849,25 +792,6 @@ main {
   align-items: center;
   gap: 10px;
 }
-.brand svg,
-.kicker,
-.features small,
-.invoice-card b {
-  color: var(--accent);
-}
-.network-id {
-  margin-left: auto;
-  margin-right: 12px;
-  font: 600 12px "Manrope Variable";
-}
-.network-id:before {
-  content: "";
-  background: var(--accent);
-  height: 7px;
-  width: 7px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px #74e4be12;
-}
 .product-tabs {
   margin: 0 0 32px;
   gap: clamp(16px, 3.6vw, 52px);
@@ -919,70 +843,12 @@ button.quiet:hover {
     transform: none;
   }
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid #28423f;
-  border-radius: 22px;
-  background: linear-gradient(108deg, #101b21 5%, #0e1d22 44%, #0b302d);
-  padding: clamp(32px, 4.3vw, 62px);
-}
-.art {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  width: 51%;
-  z-index: -1;
-}
-.mesh {
-  mask-image: radial-gradient(ellipse, #000 30%, transparent 73%);
-}
-.hover-sheet {
-  animation: float 6s ease-in-out infinite;
-}
-.seal {
-  filter: drop-shadow(-5px 10px 12px #021e20a6);
-}
-@keyframes float {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-.kicker,
 .caption,
 .features small,
 .explain b {
   font: 400 11px "IBM Plex Mono";
   text-transform: uppercase;
   letter-spacing: 0.09em;
-}
-.pitch h1 {
-  font-size: clamp(42px, 5.25vw, 74px);
-  line-height: 1.04;
-  font-weight: 720;
-  letter-spacing: -0.062em;
-  margin: 20px 0;
-}
-em {
-  font-style: normal;
-  color: var(--accent);
-}
-.pitch p {
-  font-size: 16px;
-  max-width: min(46%, 440px);
-  color: #bdcace;
-}
-.pitch .actions {
-  margin: 28px 0 13px;
-}
-.pitch button {
-  padding: 13px 21px;
-  font-size: 14px;
-}
-.pitch .quiet {
-  border-color: #39494f;
 }
 small {
   color: var(--muted);
@@ -1038,18 +904,18 @@ small {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: #1c282f;
-  color: #bfd0d8;
+  background: #ecebe6;
+  color: #565953;
 }
 .track button[aria-pressed="true"] i {
-  background: #20463e;
+  background: #ffe3d1;
   color: var(--accent);
 }
 .track button[aria-pressed="true"],
 .track button:hover,
 .review:hover {
   color: var(--accent);
-  background: #142724;
+  background: #fff6ee;
 }
 .track small,
 .review small {
@@ -1064,8 +930,8 @@ small {
   font-size: 14px;
   border-top: none;
   border-radius: 0 0 16px 16px;
-  background: #0e161b;
-  color: #c9d4da;
+  background: #f3f2ec;
+  color: #464741;
 }
 .explain b {
   color: var(--accent);
@@ -1119,9 +985,9 @@ progress {
 }
 .alertbar {
   border-left: 3px solid #f4c078;
-  background: #2b251c;
+  background: #fff2de;
   padding: 15px 20px;
-  color: #ffda9e;
+  color: #784012;
   border-radius: 4px 10px 10px 4px;
   font-size: 14px;
 }
@@ -1157,7 +1023,7 @@ progress {
   background: linear-gradient(
     110deg,
     var(--surface) 30%,
-    #253336 50%,
+    #eaeae7 50%,
     var(--surface) 70%
   );
   background-size: 250% 100%;
