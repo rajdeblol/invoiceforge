@@ -59,6 +59,20 @@ export function Pool({ refresh }: { refresh: () => void }) {
           Refresh status
         </button>
       </div>
+      <p className="mono">
+        InvoiceForgeSponsor{" "}
+        <a
+          href={
+            "https://atlantic.pharosscan.xyz/address/" +
+            deployment.InvoiceForgeSponsor
+          }
+        >
+          {deployment.InvoiceForgeSponsor} ↗
+        </a>
+      </p>
+      <div className="alertbar">
+        Track 1 funding email sent · Awaiting funding
+      </div>
       {data ? (
         <div role="status">
           <div className="detail-summary">
@@ -88,11 +102,13 @@ export function Pool({ refresh }: { refresh: () => void }) {
       <div className="features">
         <article>
           <span className="badge waiting">Funding pending</span>
-          <h3>Network minimum</h3>
+          <h3>Water level · ~400 tokens at 20 gwei</h3>
           <p>
             The last sponsored invoice was rejected because the pool was below
-            the network’s water level. The exact minimum is unavailable. Your
-            wallet credit is separate from this balance.
+            the network’s water level. The funding estimate is approximately 400
+            native tokens at 20 gwei, supplied by the project team and not
+            independently confirmed by this dashboard. Your wallet credit is
+            separate from this balance.
           </p>
         </article>
         <article>
@@ -104,6 +120,11 @@ export function Pool({ refresh }: { refresh: () => void }) {
           </p>
         </article>
       </div>
+      <p>
+        After funding, we will run create → fund → deliver → approve → release
+        with InvoiceForgeSponsor’s custom policy, then publish the sponsored
+        receipts and gas attribution.
+      </p>
     </>
   );
 }

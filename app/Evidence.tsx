@@ -181,6 +181,38 @@ export default function Evidence() {
             ))}
         </details>
       </section>
+      <section>
+        <h2>Boundary receipts and submission record</h2>
+        <p>
+          The identity-spoof and altered-call checks both declined sponsorship.
+          Their receipts show sender-paid gas and unchanged quotas.
+        </p>
+        {[
+          ["Identity spoof", isolation.cSpoofAttempt],
+          ["Altered call", isolation.aTamperAttempt],
+          ["Account B control", isolation.bControlAttempt],
+        ].map(([title, item]) => {
+          const record = item as typeof isolation.cSpoofAttempt;
+          return (
+            <article className="proof-reference" key={String(title)}>
+              <h3>{String(title)}</h3>
+              <p>Block {record.forensics.blockNumber}</p>
+              <a
+                className="mono"
+                href={scan + "/tx/" + record.forensics.txHash}
+              >
+                {record.forensics.txHash} ↗
+              </a>
+            </article>
+          );
+        })}
+        <p>
+          <a href="/api/submission-proof" target="_blank" rel="noreferrer">
+            Read SUBMISSION_PROOF.md ↗
+          </a>{" "}
+          for the evidence scope, verification commands and remaining work.
+        </p>
+      </section>
       <ProofReader />
       <details>
         <summary>Contracts and wallet support</summary>

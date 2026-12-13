@@ -756,3 +756,6 @@ select {
     width: 21px;
   }
 }
+.proof-reference{padding:16px 0;border-top:1px solid var(--line)}
+.proof-reference a{display:block;overflow-wrap:anywhere}
+.mono+.alertbar{margin:20px 0}

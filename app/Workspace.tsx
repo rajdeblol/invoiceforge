@@ -117,16 +117,20 @@ export function Journey({
 export function Guide({ go }: { go: (s: Section) => void }) {
   return (
     <>
+      <div className="alertbar">
+        Full lifecycle completed self-paid. Phase 0 boundaries and Account B
+        control completed. Sponsored invoice run pending funding.
+      </div>
       <Journey guide go={go} />
       <div className="features">
         {[
           [
             "Activate once",
-            "Send one ordinary transaction on Atlantic to activate your wallet. After that, eligible invoice actions can use native Pharos sponsorship. You still sign each action. Token approval uses your own gas.",
+            "Send one ordinary transaction on Atlantic to activate your wallet. After that, eligible create, fund, deliver, approve and release actions can use Pharos native 0x53 sponsored transactions. You still sign each action. Token approval uses your own gas.",
           ],
           [
             "Check before signing",
-            "Preflight simulates both the sponsor decision and the invoice action. A failed check stops the send before it can waste gas. Network conditions can still change.",
+            "Preflight simulates both the sponsor decision and the invoice action. A failed check blocks broadcast to protect sponsor quota from predictable reverts. Network conditions can still change.",
           ],
           [
             "Protect the pool",
