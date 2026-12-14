@@ -52,10 +52,62 @@
     {
       "hash": "0x74e81a0e63b0d0a07bf43a5f72430b3932e9603e10ac4c67eb7cac4c9eac647d",
       "block": 34511078
+    },
+    {
+      "hash": "0x0b9470960727019c2c4b3c832f76b7e90e6bf230bcb0f7154956a86a2f6381d0",
+      "block": 34646503
+    },
+    {
+      "hash": "0x25e2f36d816750484e82d9e64ecf7a36865d700ebe9682d986b65ddef9ac3c69",
+      "block": 34646510
+    },
+    {
+      "hash": "0x9b3877eeb1545b0581b2a3facfeb7c8c3d5c8f2032335839f349da7f40ce7850",
+      "block": 34646518
+    },
+    {
+      "hash": "0x98f6406a2ab855cc00e52648969dab8fc8802776cd8c2e8d80f4051f31d766e4",
+      "block": 34646525
+    },
+    {
+      "hash": "0xae52ae2e23d8abfca029d9dbd45e33b39cdd5353d00266d268e6a2edc1434e33",
+      "block": 34646532
+    },
+    {
+      "hash": "0x3a2f8f987edbddc15afc2c539bf52c68b824c5e63841e02d99bf65212a46d028",
+      "block": 34646539
+    },
+    {
+      "hash": "0x8e200323a36a94e3179d77b2aecf3efb6a7167d29c61b63f42ee8545074d4545",
+      "block": 34646548
+    },
+    {
+      "hash": "0xe9c4596c44c02731b475f32d374dc37c58f0b7fca91e731133cc94b4ec671c88",
+      "block": 34646558
+    },
+    {
+      "hash": "0xe03087feff406c82048c9dad91f1b1eded5b811f90e1fc3fa4140b5ca654b97a",
+      "block": 34646565
+    },
+    {
+      "hash": "0x25f921c5a0479c7695c92ce72aecba6d9bd177d30eadd9fab73b7c7dbe68e032",
+      "block": 34646572
     }
   ],
   "TestUSD": "0x3E0558d69Cc7a93FB55437cc857e921aedF82a60",
   "InvoiceEscrow": "0x15D28cB58d1531EA759FC6bF0447f261655Db3d3",
-  "InvoiceForgeSponsor": "0x331579E4816D315850272EfD589161A5890bc61C",
-  "configured": true
+  "InvoiceForgeSponsor": "0x83703De5C96836f880B67b60D1DA11092E942A47",
+  "configured": true,
+  "previousSponsor": "0x331579E4816D315850272EfD589161A5890bc61C",
+  "sponsorVersion": 2,
+  "sponsorConstructor": [
+    "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+    "20000000000000000",
+    "6000000000000000",
+    86400,
+    "0x15D28cB58d1531EA759FC6bF0447f261655Db3d3",
+    500000,
+    "2000000000",
+    0
+  ]
 }
