@@ -12,6 +12,10 @@ Select **Watch replay** on the dashboard. It follows a real 100 tUSD invoice thr
 
 The replay uses recorded transactions. Both participants paid their own gas in this run.
 
+## Track 1 review
+
+The corrected sponsor, source matching script and exit tests are documented in [TRACK1_CHECKLIST.md](docs/TRACK1_CHECKLIST.md). The old sponsor is archived. Wallet limits now persist until an owner reset; there are no timestamp-based policy decisions or shared writes in willPay.
+
 ## What works today
 
 | Part | Status |
@@ -24,7 +28,7 @@ The replay uses recorded transactions. Both participants paid their own gas in t
 | InvoiceForge sponsored lifecycle | Pending sponsor funding |
 | Explorer source verification | Pending after the explorer verification endpoint returned HTTP 403 |
 
-The custom sponsor's last recorded locked balance was 0.005 PHRS. Its invoice creation attempt was rejected with `TX_SPONSOR_BELOW_WATER_LEVEL`. The app reads the current balance from the registry. The team's funding estimate of approximately 400 native tokens at 20 gwei has not been independently confirmed.
+The previous sponsor's recorded locked balance was 0.005 PHRS. Its invoice creation attempt was rejected with `TX_SPONSOR_BELOW_WATER_LEVEL`. The app reads the current balance from the registry. The organizer specified 45 PROS for a 2 gwei cap. The corrected sponsor uses 2 gwei and currently has no funds locked.
 
 ## Run locally
 
@@ -52,7 +56,7 @@ Set `PHAROS_RPC_URL` for the verification script if you need another Atlantic en
 
 A wallet first activates on Atlantic with an ordinary transaction. Subsequent eligible invoice calls use Pharos native type `0x53` transactions. Users still sign every action.
 
-The sponsor limits calls to the escrow contract and its allowed functions. Each wallet has its own credit and call count. Gas limits, fee caps and a cooldown bound what an approved request can consume.
+The sponsor limits calls to the escrow contract and its allowed functions. Each wallet has its own credit and call count. Gas limits, fee caps and per-wallet call limits bound what an approved request can consume.
 
 Before signing, the SDK checks registry state and simulates both the sponsor decision and the invoice call. This catches predictable failures before broadcast. State can change after simulation, and an included application revert can still spend sponsor gas and quota.
 
@@ -78,7 +82,7 @@ All addresses are on Pharos Atlantic.
 | Contract | Address |
 | --- | --- |
 | InvoiceEscrow | [0x15D28cB58d1531EA759FC6bF0447f261655Db3d3](https://atlantic.pharosscan.xyz/address/0x15D28cB58d1531EA759FC6bF0447f261655Db3d3) |
-| InvoiceForgeSponsor | [0x331579E4816D315850272EfD589161A5890bc61C](https://atlantic.pharosscan.xyz/address/0x331579E4816D315850272EfD589161A5890bc61C) |
+| InvoiceForgeSponsor | [0x83703De5C96836f880B67b60D1DA11092E942A47](https://atlantic.pharosscan.xyz/address/0x83703De5C96836f880B67b60D1DA11092E942A47) |
 | TestUSD | [0x3E0558d69Cc7a93FB55437cc857e921aedF82a60](https://atlantic.pharosscan.xyz/address/0x3E0558d69Cc7a93FB55437cc857e921aedF82a60) |
 
 [deployments.json](deployments.json) records deployment and configuration transactions. [verification/](verification/) contains the exact compiler inputs and constructor arguments.

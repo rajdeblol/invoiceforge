@@ -1,3 +1,5 @@
+> Active deployment update — See [Track 1 checklist](TRACK1_CHECKLIST.md). Sponsor v2 is 0x83703De5C96836f880B67b60D1DA11092E942A47, cap 2 gwei, funding target 45 PROS. Previous sponsor balances and errors below are historical. The corrected pool is unfunded.
+
 # InvoiceForge submission proof
 
 Phase 0 official ChallengeSponsor evidence is confirmed and independently reproducible using node scripts/verify-evidence.mjs. The evidence JSON files include canonical receipts, account balance snapshots, sponsor approval decisions and quota reservations.

@@ -13,10 +13,10 @@ async function deploy(name,args,signer){if(state[name])return new ethers.Contrac
 function artifact(name){return JSON.parse(fs.readFileSync(root+'/out/'+name+'.sol/'+name+'.json'));}
 const t=await deploy('TestUSD',[],a);
 const escrow=await deploy('InvoiceEscrow',[state.TestUSD],a);
-const sponsor=await deploy('InvoiceForgeSponsor',[a.address,ethers.parseEther('.02'),ethers.parseEther('.006'),86400,state.InvoiceEscrow,500000,20000000000n,2],b);
+const sponsor=await deploy('InvoiceForgeSponsor',[a.address,ethers.parseEther('.02'),ethers.parseEther('.006'),86400,state.InvoiceEscrow,500000,2000000000n,0],b);
 const ops=sponsor.connect(a);
 if(!state.configured){
- await receipt(await ops.setVaultPriceCap(20000000000n));
+ await receipt(await ops.setVaultPriceCap(2000000000n));
  for(const signature of ['createInvoice(address,uint256[],uint256,bytes32)','fundEscrow(uint256)','markDelivered(uint256,uint256)','approveMilestone(uint256,uint256)','releaseMilestone(uint256,uint256)','cancelInvoice(uint256)']){
  await receipt(await ops.setAllowed(state.InvoiceEscrow,ethers.id(signature).slice(0,10),true));}
  await receipt(await ops.configureUser(a.address,100,ethers.parseEther('.01')));

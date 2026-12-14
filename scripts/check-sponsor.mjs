@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import {createPublicClient,http,parseAbi,encodeFunctionData,encodeAbiParameters} from 'viem';
+const d=JSON.parse(fs.readFileSync('deployments.json')),abi=JSON.parse(fs.readFileSync('sdk/InvoiceForgeSponsor.json'));
+const c=createPublicClient({transport:http(process.env.PHAROS_RPC_URL||'https://atlantic.dplabs-internal.com')});
+const registry='0x6971878d08a820dcd2ac83a879752788ade4f6c5',sender=d.sponsorConstructor[0],block=await c.getBlock();
+const vault=parseAbi(['function lockedBalanceOf(address) view returns(uint256)','function maxGasPriceOf(address) view returns(uint256)','function withdrawalOf(address) view returns(uint256,uint256)']);
+const values=await Promise.all(['lockedBalanceOf','maxGasPriceOf','withdrawalOf'].map(functionName=>c.readContract({address:registry,abi:vault,functionName,args:[d.InvoiceForgeSponsor],blockNumber:block.number})));
+const data=encodeFunctionData({abi:parseAbi(['function createInvoice(address,uint256[],uint256,bytes32)']),functionName:'createInvoice',args:['0x9a7677Ce5Aa273ec9C74945797B42C5048D0f08f',[40000000n,60000000n],block.timestamp+86400n,'0x'+'00'.repeat(32)]});
+const ctx={chainId:688689n,sender,nonce:BigInt(await c.getTransactionCount({address:sender})),gasLimit:450000n,maxFeePerGas:2000000000n,maxPriorityFeePerGas:0n,calls:[{to:d.InvoiceEscrow,value:0n,data}],payerData:'0x'};
+const result=await c.simulateContract({address:d.InvoiceForgeSponsor,abi,functionName:'willPay',args:[ctx],account:sender,blockNumber:block.number});
+await c.call({account:sender,to:d.InvoiceEscrow,data,blockNumber:block.number});
+const report={block:block.number,sponsor:d.InvoiceForgeSponsor,lockedBalanceWei:values[0],vaultCapWei:values[1],withdrawal:values[2],baseFeeWei:block.baseFeePerGas,willPayPreview:result.result,applicationPreview:true,fundingTargetPROS:45,readyForSponsoredRun:values[0]>=45000000000000000000n};
+console.log(JSON.stringify(report,(_,v)=>typeof v==='bigint'?String(v):v,2));
+const constructor=abi.find(x=>x.type==='constructor');
+fs.writeFileSync('verification/InvoiceForgeSponsor.constructor.txt',encodeAbiParameters(constructor.inputs,d.sponsorConstructor));

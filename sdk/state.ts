@@ -25,7 +25,7 @@ export async function snapshot(url:string, address:Address, accounts:Address[]) 
  const users=await Promise.all(accounts.map(async user=>{
   const [balance,[limit,credit,epoch,used]]=await Promise.all([client.getBalance({address:user,blockNumber:block.number}),
    client.readContract({...base,functionName:'users',args:[user]})]);
-  const activeUsed=epoch===block.timestamp/duration?used:0n;
+  const activeUsed=used;
   return {user,balance,credit,limit,remainingCalls:limit>activeUsed?limit-activeUsed:0n};
  }));
  return {chainId:CHAIN,sponsor:address,block:block.number,blockHash:block.hash,budget,feeCap,paused,

@@ -230,7 +230,7 @@ export default function Page() {
     setQuota({
       limit,
       credit,
-      used: epoch === block.timestamp / (duration as bigint) ? used : 0n,
+      used: used,
       readyAt: readyAt as bigint,
     });
     setApproval(allowance);
@@ -721,7 +721,7 @@ export default function Page() {
                   <h3>{formatUnits(quota.credit, 18)} PHRS remaining</h3>
                   <p>
                     {String(quota.used)} of {String(quota.limit)} calls used
-                    this period · Each wallet has a separate limit.
+                    this allocation · Each wallet has a separate limit.
                   </p>
                   <progress
                     value={Number(quota.used)}

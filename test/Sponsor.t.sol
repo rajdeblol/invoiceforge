@@ -5,6 +5,8 @@ import "../contracts/InvoiceForgeSponsor.sol";
 interface Clock {
     function prank(address) external;
     function warp(uint256) external;
+    function record() external;
+    function accesses(address) external returns(bytes32[] memory,bytes32[] memory);
 }
 
 contract SponsorTest {
@@ -23,7 +25,7 @@ contract SponsorTest {
     }
 
     function setUp() public {
-        sponsor = new InvoiceForgeSponsor(address(this), 1000, 300, 1 days, address(this), 150, 3, 60);
+        sponsor = new InvoiceForgeSponsor(address(this), 1000, 300, 1 days, address(this), 150, 3, 0);
         sponsor.configureUser(A, 2, 600);
         sponsor.configureUser(B, 1, 400);
         sponsor.setAllowed(address(this), 0x12345678, true);
@@ -35,13 +37,12 @@ contract SponsorTest {
         return sponsor.willPay(c);
     }
 
-    function testCooldownAndIndependentControl() public {
+    function testPersistentQuotaAndIndependentControl() public {
         require(pay(A));
-        require(!pay(A));
         require(pay(B));
-        vm.warp(block.timestamp + 60);
+        vm.warp(block.timestamp + 365 days);
         require(pay(A));
-        vm.warp(block.timestamp + 60);
+        vm.warp(block.timestamp + 365 days);
         require(!pay(A));
     }
 
@@ -60,6 +61,23 @@ contract SponsorTest {
         require(pay(A));
     }
 
+    function testOwnerReset() public {
+        require(pay(A)); require(pay(A)); require(!pay(A));
+        sponsor.configureUser(A, 1, 200);
+        require(pay(A)); require(!pay(A));
+    }
+    function testExactCreditAndPlusOne() public {
+        sponsor.configureUser(A, 2, 199);
+        require(!pay(A));
+        sponsor.configureUser(A, 2, 200);
+        require(pay(A)); require(!pay(A));
+    }
+    function testDifferentSendersWriteDisjointSlots() public {
+        vm.record();require(pay(A));(,bytes32[] memory a)=vm.accesses(address(sponsor));
+        vm.record();require(pay(B));(,bytes32[] memory b)=vm.accesses(address(sponsor));
+        require(a.length>0 && b.length>0);
+        for(uint256 i;i<a.length;i++)for(uint256 j;j<b.length;j++)require(a[i]!=b[j],"shared write");
+    }
     function testInterfaces() public view {
         require(sponsor.supportsInterface(0x1e0cf379));
         require(sponsor.supportsInterface(0x01ffc9a7));

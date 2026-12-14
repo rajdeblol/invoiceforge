@@ -1,0 +1,15 @@
+{
+  "block": "34646646",
+  "sponsor": "0x83703De5C96836f880B67b60D1DA11092E942A47",
+  "lockedBalanceWei": "0",
+  "vaultCapWei": "2000000000",
+  "withdrawal": [
+    "0",
+    "0"
+  ],
+  "baseFeeWei": "1000000000",
+  "willPayPreview": true,
+  "applicationPreview": true,
+  "fundingTargetPROS": 45,
+  "readyForSponsoredRun": false
+}

@@ -1,4 +1,4 @@
-import { keccak256, type Address, type Hex, type LocalAccount } from "viem";
+import { parseAbi, keccak256, type Address, type Hex, type LocalAccount } from "viem";
 import { preflight } from "./preflight";
 import { atlantic } from "./state";
 import { signSponsored } from "./native";
@@ -15,7 +15,10 @@ export async function guardedSend(
   const nonce = BigInt(
     await client.getTransactionCount({ address: sender, blockTag: "pending" }),
   );
-  const maxFee = await client.getGasPrice();
+  const cap=await client.readContract({address:"0x6971878d08a820dcd2ac83a879752788ade4f6c5",abi:parseAbi(["function maxGasPriceOf(address) view returns(uint256)"]),functionName:"maxGasPriceOf",args:[sponsor]});
+  const [suggested,block]=await Promise.all([client.getGasPrice(),client.getBlock()]);
+  const maxFee=suggested<cap?suggested:cap;
+  if(maxFee===0n || (block.baseFeePerGas??0n)>maxFee)throw Error("Sponsor gas price cap is below the current base fee.");
   const tx = { nonce, sponsor, target, data, gas: 450000n, maxFee, tip: 0n };
   onProgress?.("checking");
   const preview = await preflight(url, sender, tx);

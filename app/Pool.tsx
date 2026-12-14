@@ -71,7 +71,7 @@ export function Pool({ refresh }: { refresh: () => void }) {
         </a>
       </p>
       <div className="alertbar">
-        Track 1 funding email sent · Awaiting funding
+        Track 1 · Corrected sponsor awaiting funding
       </div>
       {data ? (
         <div role="status">
@@ -102,13 +102,9 @@ export function Pool({ refresh }: { refresh: () => void }) {
       <div className="features">
         <article>
           <span className="badge waiting">Funding pending</span>
-          <h3>Water level · ~400 tokens at 20 gwei</h3>
+          <h3>Funding target · 45 PROS at 2 gwei</h3>
           <p>
-            The last sponsored invoice was rejected because the pool was below
-            the network’s water level. The funding estimate is approximately 400
-            native tokens at 20 gwei, supplied by the project team and not
-            independently confirmed by this dashboard. Your wallet credit is
-            separate from this balance.
+            The organizer specified 45 PROS at a 2 gwei vault cap, or 205 PROS at 10 gwei. This corrected deployment uses 2 gwei. The earlier funding email referenced the previous sponsor; the new address needs to be sent to the organizer.
           </p>
         </article>
         <article>

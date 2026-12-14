@@ -128,6 +128,7 @@ contract InvoiceForgeSponsor {
         uint256 priceCap,
         uint256 delaySeconds
     ) {
+        require(delaySeconds == 0, "time-based cooldown unsupported");
         require(target.code.length > 0 && gasCap > 0 && priceCap > 0, "configuration");
         escrow = target;
         maxGasLimit = gasCap;
@@ -152,6 +153,8 @@ contract InvoiceForgeSponsor {
     function configureUser(address user, uint256 callsPerEpoch, uint256 remainingCredit) external onlyOwner {
         QuotaPolicy.User storage account = users[user];
         BudgetPolicy.allocate(ledger, account.credit, remainingCredit);
+        account.epoch += 1;
+        account.used = 0;
         account.limit = callsPerEpoch;
         account.credit = remainingCredit;
         emit UserConfigured(user, callsPerEpoch, remainingCredit);
@@ -172,25 +175,24 @@ contract InvoiceForgeSponsor {
         if (control.paused || c.chainId != block.chainid || c.calls.length != 1 || c.payerData.length != 0) {
             return false;
         }
-        if (c.gasLimit > maxGasLimit || c.maxFeePerGas > maxGasPrice || block.timestamp < nextCallAt[c.sender]) {
+        if (c.gasLimit > maxGasLimit || c.maxFeePerGas > maxGasPrice) {
             return false;
         }
         if (!AllowlistPolicy.permits(allowed, c.calls[0])) return false;
         uint256 cost = FeeCapPolicy.boundedCost(c.gasLimit, c.maxFeePerGas, feeCap);
         QuotaPolicy.User storage user = users[c.sender];
-        return cost > 0 && cost <= user.credit && QuotaPolicy.usedNow(user, block.timestamp / epochSeconds) < user.limit;
+        return cost > 0 && cost <= user.credit && user.used < user.limit;
     }
 
     function willPay(PaymentContext calldata c) external returns (bool) {
         if (msg.sender != c.sender || !preview(c)) return false;
-        uint256 epoch = block.timestamp / epochSeconds;
+        uint256 epoch = users[c.sender].epoch;
         uint256 cost = uint256(c.gasLimit) * c.maxFeePerGas;
         QuotaPolicy.User storage user = users[c.sender];
-        user.used = QuotaPolicy.usedNow(user, epoch) + 1;
+        user.used += 1;
         user.epoch = epoch;
         user.credit -= cost;
-        nextCallAt[c.sender] = block.timestamp + cooldown;
-        ledger.committed += cost;
+        // Only this sender’s slots are written. Aggregate reservations from events.
         emit Authorized(c.sender, c.nonce, epoch, cost);
         return true;
     }
