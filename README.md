@@ -1,49 +1,126 @@
 # InvoiceForge
 
-Milestone escrow with a native Pharos sponsor, preflight guard and independently checkable challenge evidence.
+Milestone payments for freelancers, with gas sponsorship on Pharos Atlantic.
 
-## Review without a wallet
+A client funds an invoice upfront. The freelancer delivers each milestone, the client approves it, and either participant can release the approved payment. InvoiceForge adds a sponsor policy and a preflight check so eligible users can make those calls without paying gas themselves.
 
-Open the [dashboard](https://invoiceforge-mu.vercel.app/) with your wallet disconnected and select **Watch replay**. Select any stage to pause and inspect its PharosScan receipt. Invoice #0001 moved 100 tUSD into escrow, released 40 tUSD and refunded 60 tUSD. The replay uses recorded transactions from `docs/evidence/invoice-selfpaid-lifecycle.json` and never requests a signature.
+[Open the app](https://invoiceforge-mu.vercel.app/) · [Read the evidence](docs/SUBMISSION_PROOF.md) · [Inspect sponsorship](https://invoiceforge-mu.vercel.app/#quota)
 
-The participants paid gas for this invoice. [Challenge evidence](https://invoiceforge-mu.vercel.app/#evidence) shows the separate sponsored control on the reference app and the quota boundary checks. [Quota & Sponsorship](https://invoiceforge-mu.vercel.app/#quota) reads the InvoiceForge pool on Atlantic.
+## Try it without a wallet
 
-## Run
+Select **Watch replay** on the dashboard. It follows a real 100 tUSD invoice through funding, delivery, approval, a 40 tUSD payment and a 60 tUSD refund. Each step links to its receipt on PharosScan.
 
-Install Node.js 22 and Foundry.
+The replay uses recorded transactions. Both participants paid their own gas in this run.
 
-    npm ci
-    npm test
-    npm run build
-    npm run dev
-    node scripts/verify-evidence.mjs
+## What works today
 
-Open localhost:3000. The dashboard defaults to the deployed Atlantic contracts in deployments.json. Connect an Ethereum wallet on chain 688689. Claim tUSD by calling mint on the test token. Approve InvoiceEscrow once, create an invoice, fund it from the client wallet, deliver from the creator wallet, approve from the client wallet and release from either participant. Cancellation refunds undelivered milestones after delivered work is settled.
+| Part | Status |
+| --- | --- |
+| Create, fund, deliver, approve and release | Completed on Atlantic with self-paid gas |
+| Refund an undelivered milestone | Completed on Atlantic |
+| Account B sponsored control | Confirmed using the official ChallengeSponsor and reference app |
+| Identity and call isolation | Confirmed on-chain |
+| Exact quota and quota + 1 | Read-only policy checks at a fixed block |
+| InvoiceForge sponsored lifecycle | Pending sponsor funding |
+| Explorer source verification | Pending after the explorer verification endpoint returned HTTP 403 |
 
-Invoice actions pass through guardedSend. The browser wallet must support raw digest eth_sign for native 0x53, and recovered signatures are checked before use. Wallets that prefix or reject that method receive an explicit error. Private keys never enter the hosted app.
+The custom sponsor's last recorded locked balance was 0.005 PHRS. Its invoice creation attempt was rejected with `TX_SPONSOR_BELOW_WATER_LEVEL`. The app reads the current balance from the registry. The team's funding estimate of approximately 400 native tokens at 20 gwei has not been independently confirmed.
 
-## Sponsorship
+## Run locally
 
-The custom policy enforces escrow target and selector permissions, isolated user credit, calls per epoch, gas and fee caps and cooldown. Approval reserves gasLimit × maxFeePerGas. Actual gas charge is read from confirmed receipts. A later app revert can still consume quota.
+Use Node.js 22 or newer and [Foundry](https://getfoundry.sh/).
 
-Preflight checks registry state, pending withdrawal, funding for the maximum call fee, sponsor simulation and target simulation. The network additionally applies the protocol water-level rule. The deployed pool currently fails that requirement. Native invoice submission is blocked until sufficient funds are supplied. Read docs/SUBMISSION_PROOF.md for precise status.
+```sh
+npm ci
+npm run dev
+```
 
-USDC can be configured by deploying InvoiceEscrow with a known token address. The current public demonstration uses tUSD, an explicitly labelled test asset. Token approval is a self-paid prerequisite.
+Open http://localhost:3000. Viewing the dashboard, replay and evidence does not require private keys or environment variables.
 
-## Files
+```sh
+npm run typecheck
+npm test
+npm run build
+node scripts/verify-evidence.mjs
+```
 
-contracts contains escrow, sponsor and the test token. sdk contains the codec, preflight, guarded submission and fee evidence helpers. app contains the Next.js dashboard. docs/evidence contains Phase 0 receipts and block-specific quota snapshots. scripts/verify-evidence.mjs checks existing evidence without keys.
+The tests cover the escrow lifecycle, delivery protection, sponsor caps, account isolation, transaction encoding and fee attribution. The verification script checks recorded transactions against Atlantic RPC, including receipt status, canonical inclusion and fees. It sends no transactions.
 
-No optional voucher or external organizer allowlist approval is claimed. Source verification and full sponsored invoice receipts remain pending.
+Set `PHAROS_RPC_URL` for the verification script if you need another Atlantic endpoint.
 
-## Deployment and local signer
+## How sponsorship works
 
-Compile with forge build, then set PRIVATE_KEY_A and PRIVATE_KEY_B locally and run node scripts/deploy.mjs. The script writes deployments.json as it progresses and resumes completed deployments. A and B pay normal deployment gas; policy allocations do not provide registry funding. The pool must separately meet the network water level.
+A wallet first activates on Atlantic with an ordinary transaction. Subsequent eligible invoice calls use Pharos native type `0x53` transactions. Users still sign every action.
 
-For wallets lacking native signing support, create a JSON request with sponsor, target and data, set INVOICEFORGE_SIGNER_KEY locally and run npx tsx scripts/send.ts request.json. The same guardedSend path is used by the dashboard. Inspect an unresolved transaction hash before attempting a retry.
+The sponsor limits calls to the escrow contract and its allowed functions. Each wallet has its own credit and call count. Gas limits, fee caps and a cooldown bound what an approved request can consume.
 
-## How to reproduce the escrow lifecycle
+Before signing, the SDK checks registry state and simulates both the sponsor decision and the invoice call. This catches predictable failures before broadcast. State can change after simulation, and an included application revert can still spend sponsor gas and quota.
 
-Use a creator and a distinct client on Atlantic. Enter the deployed escrow and sponsor from deployments.json. The client calls tUSD.mint and approves the escrow for the invoice total. Create an invoice with two milestones, fund from the client, deliver from the creator, approve from the client and release to the creator. Cancel the remaining undelivered milestone to check its refund.
+The policy reserves `gasLimit × maxFeePerGas`. That reservation is different from the fee actually charged. The evidence includes both quota snapshots and receipt-based fee attribution.
 
-The confirmed reference lifecycle currently uses ordinary sender-paid transactions because the sponsor vault is under the native funding threshold. All six hashes and exact quota snapshots are in docs/SUBMISSION_PROOF.md. Verify them against Atlantic receipts without wallet credentials. Gasless reproduction uses guardedSend after the pool funding requirement is satisfied.
+## Make an invoice
+
+1. Connect the freelancer wallet on Pharos Atlantic, chain **688689**.
+2. Enter a distinct client wallet, due date and milestone amounts.
+3. The client obtains tUSD from the test token's public mint function and approves the escrow to spend the invoice amount.
+4. The client funds escrow. The freelancer marks a milestone delivered.
+5. The client approves the milestone, then either participant releases it.
+6. The client can cancel undelivered work after all delivered milestones are settled.
+
+The current token is **InvoiceForge Test USD (tUSD)**, a demonstration token with no monetary or redemption value. Token approval is a self-paid setup transaction. The hosted invoice actions will need sufficient sponsor funding before this gasless flow can complete.
+
+Native signing requires a wallet that supports unprefixed `eth_sign`. The app checks the recovered signer before sending. Wallets that reject or prefix this method need the local signer described below.
+
+## Deployed contracts
+
+All addresses are on Pharos Atlantic.
+
+| Contract | Address |
+| --- | --- |
+| InvoiceEscrow | [0x15D28cB58d1531EA759FC6bF0447f261655Db3d3](https://atlantic.pharosscan.xyz/address/0x15D28cB58d1531EA759FC6bF0447f261655Db3d3) |
+| InvoiceForgeSponsor | [0x331579E4816D315850272EfD589161A5890bc61C](https://atlantic.pharosscan.xyz/address/0x331579E4816D315850272EfD589161A5890bc61C) |
+| TestUSD | [0x3E0558d69Cc7a93FB55437cc857e921aedF82a60](https://atlantic.pharosscan.xyz/address/0x3E0558d69Cc7a93FB55437cc857e921aedF82a60) |
+
+[deployments.json](deployments.json) records deployment and configuration transactions. [verification/](verification/) contains the exact compiler inputs and constructor arguments.
+
+## Review the proofs
+
+Start with [SUBMISSION_PROOF.md](docs/SUBMISSION_PROOF.md). It links every invoice receipt and documents the remaining work.
+
+- [Account B control](docs/evidence/b-control.json) records a sponsored transaction on the official reference app.
+- [Identity and call isolation](docs/evidence/challenge-01-isolation.json) records declined requests and unchanged quota.
+- [Ledger forensics](docs/evidence/challenge-02-ledger-forensics.json) compares sponsored reverts with sender-paid calls.
+- [Quota boundary checks](docs/evidence/exact-budget.json) compare the exact available budget with one wei over it.
+- [Invoice receipts](docs/evidence/invoice-selfpaid-lifecycle.json) include the full self-paid lifecycle and balance snapshots.
+
+The exact-budget checks use a gas limit of 1 to isolate the policy comparison. They do not prove that an executable native transaction would be accepted. The official ChallengeSponsor is restricted to its reference app and cannot sponsor InvoiceForge's escrow.
+
+## Project layout
+
+| Directory | Contents |
+| --- | --- |
+| `app/` | Next.js dashboard, invoice flow, replay and evidence views |
+| `contracts/` | Escrow, sponsor policy and test token |
+| `sdk/` | Native transaction encoding, preflight, signing and fee attribution |
+| `test/` | Foundry contract tests |
+| `scripts/` | Deployment, local signing and receipt verification |
+| `docs/evidence/` | Recorded receipts and quota snapshots |
+| `verification/` | Explorer verification inputs |
+
+## Deploy your own contracts
+
+Run `forge build`, set `PRIVATE_KEY_A` and `PRIVATE_KEY_B` in your local environment, then run `node scripts/deploy.mjs`. The script writes and resumes from `deployments.json`. Use a fresh checkout without that manifest when deploying a separate instance.
+
+Deployments use ordinary gas. Policy credit allocations do not fund the registry pool. Fund the pool separately and confirm the network water-level requirement before attempting sponsored calls.
+
+For local signing, create a JSON request containing `sponsor`, `target` and hex-encoded `data`. Set `INVOICEFORGE_SIGNER_KEY` locally, then run:
+
+```sh
+npx tsx scripts/send.ts request.json
+```
+
+Keep wallet packs and private keys outside the repository. The hosted app does not accept private keys. If submission returns an unresolved transaction hash, look up that hash before retrying.
+
+## Remaining work
+
+Fund the custom sponsor, record the sponsored invoice lifecycle, and complete explorer source verification. The existing self-paid receipts and Phase 0 proofs remain independently checkable while those steps are pending.
