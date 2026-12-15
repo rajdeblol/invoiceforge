@@ -21,6 +21,7 @@ import {
   type EIP1193Provider,
 } from "viem";
 import { guardedSend } from "../sdk/guardedSend";
+import Judge from "./Judge";
 import Evidence from "./Evidence";
 import { Pool } from "./Pool";
 import { Monogram, Replay } from "./Replay";
@@ -679,12 +680,12 @@ export default function Page() {
                   : tabs.find((t) => t[0] === section)?.[1]}
             </h1>
             <p>
-              {section === "guide"
+              {section === "judge" ? "Inspect implementation, test the boundaries and verify the recorded payments." : section === "guide"
                 ? "Follow a payment from the first agreement to the final release."
                 : section === "quota"
                   ? "Check whether the sponsor can cover your next invoice action."
                   : section === "create"
-                    ? "Set your terms in tUSD test tokens. Sponsorship is awaiting funding."
+                    ? "Set your terms in tUSD test tokens. Configured wallets can use sponsorship."
                     : section === "evidence"
                       ? "Review payments, wallet limits and gas fees on Pharos Atlantic."
                       : "Manage your work and payments in tUSD test tokens."}
@@ -693,7 +694,7 @@ export default function Page() {
         )}
         {landing ? (
           <Replay go={go} />
-        ) : section === "guide" ? (
+        ) : section === "judge" ? (<Judge/>) : section === "guide" ? (
           <Guide go={go} />
         ) : section === "quota" ? (
           <>

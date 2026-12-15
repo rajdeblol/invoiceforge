@@ -31,6 +31,7 @@ export function Icon({ name }: { name: keyof typeof paths }) {
   );
 }
 export const tabs = [
+  ["judge", "Judge Review", "proof"],
   ["invoices", "Dashboard", "dashboard"],
   ["create", "Create Invoice", "create"],
   ["guide", "How It Works", "book"],
@@ -119,7 +120,7 @@ export function Guide({ go }: { go: (s: Section) => void }) {
     <>
       <div className="alertbar">
         Full lifecycle completed self-paid. Phase 0 boundaries and Account B
-        control completed. Sponsored invoice run pending funding.
+        control completed. V2 sponsored invoice lifecycle also completed.
       </div>
       <Journey guide go={go} />
       <div className="features">

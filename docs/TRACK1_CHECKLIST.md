@@ -1,3 +1,5 @@
+> Final update — [Sponsored lifecycle completed](SPONSORED_FINAL.md). Six successful v2 sponsored actions, organizer source audit passed, funding confirmed. Earlier pending statements below are historical.
+
 # Track 1 review
 
 The audit used organizer starter commit 1f17005 and its SPONSOR_POLICY_NOTES.md and skills/pharos-sponsored-tx/SKILL.md.

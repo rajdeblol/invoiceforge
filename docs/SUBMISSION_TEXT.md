@@ -1,0 +1,36 @@
+# Final submission copy
+
+Project name: InvoiceForge
+
+Repository: https://github.com/rajdeblol/invoiceforge
+
+Live app: https://invoiceforge-mu.vercel.app/
+
+Judge review: https://invoiceforge-mu.vercel.app/#judge
+
+30-second demo: https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4
+
+## Description
+
+InvoiceForge is a milestone escrow app on Pharos Atlantic. A client funds an invoice, the freelancer delivers work, and approved milestones can be released. A native 0x53 sponsor covers eligible invoice actions with per-wallet credit and call limits, target and selector restrictions, and gas and fee caps. Preflight checks catch predictable failures before signing.
+
+The final v2 sponsor completed create, fund, deliver, approve, release and refund using sponsorship. All six receipts succeeded, sender balances stayed unchanged and historical registry balance changes match the gas fees. Total sponsored gas cost was 0.000695719 PROS. Mint and token approval were self-paid setup.
+
+## Proof links
+
+- Final sponsored lifecycle: https://github.com/rajdeblol/invoiceforge/blob/main/docs/SPONSORED_FINAL.md
+- Source match and exit checklist: https://github.com/rajdeblol/invoiceforge/blob/main/docs/TRACK1_CHECKLIST.md
+- Phase 0 and prior self-paid flow: https://github.com/rajdeblol/invoiceforge/blob/main/docs/SUBMISSION_PROOF.md
+- Independent verification: npm ci, then node scripts/verify-sponsored.mjs
+
+## Final sponsor
+
+0x83703De5C96836f880B67b60D1DA11092E942A47
+
+The organizer approved the source/deployed-bytecode audit at commit b77de65 and locked 45 PROS at a 2 gwei cap. The vault remains locked with no pending withdrawal. Explorer verification still returns HTTP 403; exact inputs and independent bytecode checks are public.
+
+## Review flow
+
+Watch the 30-second film, test exact-credit and one-wei-over cases in the local playground, verify a recorded receipt against RPC, then inspect the live pool and sample preflight.
+
+The playground is explicitly a simulation. It does not broadcast transactions or guarantee admission. The film is a silent motion explainer with captions.

@@ -1,3 +1,5 @@
+> Final update — [Sponsored lifecycle completed](SPONSORED_FINAL.md). Six successful v2 sponsored actions, organizer source audit passed, funding confirmed. Earlier pending statements below are historical.
+
 > Active deployment update — See [Track 1 checklist](TRACK1_CHECKLIST.md). Sponsor v2 is 0x83703De5C96836f880B67b60D1DA11092E942A47, cap 2 gwei, funding target 45 PROS. Previous sponsor balances and errors below are historical. The corrected pool is unfunded.
 
 # InvoiceForge status

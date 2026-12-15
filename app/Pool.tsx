@@ -6,6 +6,7 @@ import deployment from "../deployments.json";
 const vault = parseAbi([
   "function lockedBalanceOf(address) view returns(uint256)",
   "function maxGasPriceOf(address) view returns(uint256)",
+  "function withdrawalOf(address) view returns(uint256,uint256)",
   "function paused() view returns(bool)",
 ]);
 export function Pool({ refresh }: { refresh: () => void }) {
@@ -14,11 +15,15 @@ export function Pool({ refresh }: { refresh: () => void }) {
     cap: bigint;
     paused: boolean;
     block: bigint;
+    withdrawal: readonly [bigint,bigint];
   }>();
+  const [preview,setPreview]=useState<string>("Checking sample invoice preflight…");
   const [error, fail] = useState(false);
   const [version, reload] = useState(0);
   useEffect(() => {
     let stale = false;
+    setPreview("Checking sample invoice preflight…");
+    fetch("/api/readiness").then(async r=>{const v=await r.json();if(!r.ok)throw Error(v.error);if(!stale)setPreview("Block "+v.block+" · Policy "+(v.policyApproved?"approved":"declined")+" · Invoice simulation passed · Fee cap "+(v.baseFeeFits?"covers":"below")+" base fee. Sample uses the configured creator wallet; this is not your transaction.");}).catch(()=>{if(!stale)setPreview("Sample preflight unavailable or declined. Refresh to retry.");});
     async function read() {
       const client = await atlantic(publicRpc);
       const block = await client.getBlockNumber();
@@ -28,12 +33,13 @@ export function Pool({ refresh }: { refresh: () => void }) {
         blockNumber: block,
       } as const;
       const args = [getAddress(deployment.InvoiceForgeSponsor)] as const;
-      const [locked, cap, paused] = await Promise.all([
+      const [locked, cap, paused,withdrawal] = await Promise.all([
         client.readContract({ ...base, functionName: "lockedBalanceOf", args }),
         client.readContract({ ...base, functionName: "maxGasPriceOf", args }),
         client.readContract({ ...base, functionName: "paused" }),
+        client.readContract({...base,functionName:"withdrawalOf",args}),
       ]);
-      if (!stale) setData({ locked, cap, paused, block });
+      if (!stale) setData({ locked, cap, paused, block,withdrawal });
     }
     read().catch(() => {
       if (!stale) fail(true);
@@ -71,10 +77,10 @@ export function Pool({ refresh }: { refresh: () => void }) {
         </a>
       </p>
       <div className="alertbar">
-        Track 1 · Corrected sponsor awaiting funding
+        Track 1 · Organizer-funded · Sponsored lifecycle confirmed
       </div>
       {data ? (
-        <div role="status">
+        <div role="status"><p>Pending withdrawal · {formatEther(data.withdrawal[0])} PROS {data.withdrawal[0]>0n?"— sponsorship unavailable":""}</p>
           <div className="detail-summary">
             <div>
               <span>Locked balance</span>
@@ -99,12 +105,13 @@ export function Pool({ refresh }: { refresh: () => void }) {
           Checking the sponsor pool…
         </div>
       )}
+      <p role="status">{preview}</p>
       <div className="features">
         <article>
-          <span className="badge waiting">Funding pending</span>
+          <span className="badge waiting">Funded by organizer</span>
           <h3>Funding target · 45 PROS at 2 gwei</h3>
           <p>
-            The organizer specified 45 PROS at a 2 gwei vault cap, or 205 PROS at 10 gwei. This corrected deployment uses 2 gwei. The earlier funding email referenced the previous sponsor; the new address needs to be sent to the organizer.
+            The organizer specified 45 PROS at a 2 gwei vault cap, or 205 PROS at 10 gwei. This corrected deployment uses 2 gwei. The organizer funded this final address with 45 PROS.
           </p>
         </article>
         <article>
@@ -117,9 +124,7 @@ export function Pool({ refresh }: { refresh: () => void }) {
         </article>
       </div>
       <p>
-        After funding, we will run create → fund → deliver → approve → release
-        with InvoiceForgeSponsor’s custom policy, then publish the sponsored
-        receipts and gas attribution.
+        Create → fund → deliver → approve → release and refund completed with InvoiceForgeSponsor’s custom policy. The final proof pack includes receipts, quota snapshots and gas attribution.
       </p>
     </>
   );

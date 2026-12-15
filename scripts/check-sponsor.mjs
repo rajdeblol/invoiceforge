@@ -9,7 +9,7 @@ const data=encodeFunctionData({abi:parseAbi(['function createInvoice(address,uin
 const ctx={chainId:688689n,sender,nonce:BigInt(await c.getTransactionCount({address:sender})),gasLimit:450000n,maxFeePerGas:2000000000n,maxPriorityFeePerGas:0n,calls:[{to:d.InvoiceEscrow,value:0n,data}],payerData:'0x'};
 const result=await c.simulateContract({address:d.InvoiceForgeSponsor,abi,functionName:'willPay',args:[ctx],account:sender,blockNumber:block.number});
 await c.call({account:sender,to:d.InvoiceEscrow,data,blockNumber:block.number});
-const report={block:block.number,sponsor:d.InvoiceForgeSponsor,lockedBalanceWei:values[0],vaultCapWei:values[1],withdrawal:values[2],baseFeeWei:block.baseFeePerGas,willPayPreview:result.result,applicationPreview:true,fundingTargetPROS:45,readyForSponsoredRun:values[0]>=45000000000000000000n};
+const report={block:block.number,sponsor:d.InvoiceForgeSponsor,lockedBalanceWei:values[0],vaultCapWei:values[1],withdrawal:values[2],baseFeeWei:block.baseFeePerGas,willPayPreview:result.result,applicationPreview:true,fundingTargetPROS:45,meetsInitialFundingTarget:values[0]>=45000000000000000000n};
 console.log(JSON.stringify(report,(_,v)=>typeof v==='bigint'?String(v):v,2));
 const constructor=abi.find(x=>x.type==='constructor');
 fs.writeFileSync('verification/InvoiceForgeSponsor.constructor.txt',encodeAbiParameters(constructor.inputs,d.sponsorConstructor));

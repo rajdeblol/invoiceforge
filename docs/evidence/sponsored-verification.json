@@ -1,0 +1,56 @@
+[
+  {
+    "step": "create",
+    "hash": "0x655177056b1ec0e630e5349b4a82d2b5ee4bab52eb79ed64110f13443995ab03",
+    "block": "34687621",
+    "feeWei": "259599000000000",
+    "historicalVaultDeltaMatches": true,
+    "senderSnapshotUnchanged": true,
+    "historicalSenderDeltaZero": true
+  },
+  {
+    "step": "fund",
+    "hash": "0x5a15c728cd08f5b4d6c13cb285f0ca75da7c990393da9d1c2d6efc6debc7dd6e",
+    "block": "34687632",
+    "feeWei": "130659000000000",
+    "historicalVaultDeltaMatches": true,
+    "senderSnapshotUnchanged": true,
+    "historicalSenderDeltaZero": true
+  },
+  {
+    "step": "deliver",
+    "hash": "0xca3d01afec2c1b5fdd6e82732c9b857654dd73574b7be5502bb7e2e4e7e03c7d",
+    "block": "34687644",
+    "feeWei": "78278000000000",
+    "historicalVaultDeltaMatches": true,
+    "senderSnapshotUnchanged": true,
+    "historicalSenderDeltaZero": true
+  },
+  {
+    "step": "approve",
+    "hash": "0xa4e88afa76ef9466c0d1974161e92d827dc743a463d07366b6e72c9ba8a7b29a",
+    "block": "34687660",
+    "feeWei": "61145000000000",
+    "historicalVaultDeltaMatches": true,
+    "senderSnapshotUnchanged": true,
+    "historicalSenderDeltaZero": true
+  },
+  {
+    "step": "release",
+    "hash": "0xc59a7e6c631c598cbcf1d3e12b0f1e93d43ea9516abe33b3f83cd9ac93485792",
+    "block": "34687671",
+    "feeWei": "82117000000000",
+    "historicalVaultDeltaMatches": true,
+    "senderSnapshotUnchanged": true,
+    "historicalSenderDeltaZero": true
+  },
+  {
+    "step": "cancel remainder",
+    "hash": "0x30a2f67b2b92a0ad128d88b90c0bf23185a4153d01ba3e8da1c4f58748008ac6",
+    "block": "34687683",
+    "feeWei": "83921000000000",
+    "historicalVaultDeltaMatches": true,
+    "senderSnapshotUnchanged": true,
+    "historicalSenderDeltaZero": true
+  }
+]

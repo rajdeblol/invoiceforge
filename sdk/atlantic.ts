@@ -44,6 +44,7 @@ export async function receiptEvidence(url:string,hash:Hash){
     l.topics[0]===toEventSelector('Authorized(address,uint64,uint256,uint256)') && l.topics[1]?.slice(-40).toLowerCase()===receipt.from.slice(2).toLowerCase() && BigInt(l.topics[2]??'0x0')===BigInt(raw.nonce));
   result.balanceEvidence={senderBefore:s0,senderAfter:s1,vaultBefore:v0,vaultAfter:v1,transactionsInBlock:block.transactions.length,
    assessment:reconcile({fee,value:BigInt(raw.value),senderDelta:s1-s0,vaultDelta:v1-v0,singleTransaction:block.transactions.length===1,hasApproval:approval})};
+  result.settlement=String(result.balanceEvidence.assessment);
  }catch{result.balanceEvidence={availability:'Historical state unavailable from this RPC'};}
  return JSON.parse(json(result));
 }

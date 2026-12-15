@@ -6,11 +6,23 @@ A client funds an invoice upfront. The freelancer delivers each milestone, the c
 
 [Open the app](https://invoiceforge-mu.vercel.app/) · [Read the evidence](docs/SUBMISSION_PROOF.md) · [Inspect sponsorship](https://invoiceforge-mu.vercel.app/#quota)
 
+## 30-second demo
+
+[![Watch the InvoiceForge demo](public/demo/poster.jpg)](https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4)
+
+[Watch with captions and judge tools](https://invoiceforge-mu.vercel.app/#judge) · [Download the MP4](public/demo/invoiceforge.mp4)
+
+The motion demo explains the completed sponsored flow and sponsorship protections. See [final sponsored receipts](docs/SPONSORED_FINAL.md).
+
 ## Try it without a wallet
 
 Select **Watch replay** on the dashboard. It follows a real 100 tUSD invoice through funding, delivery, approval, a 40 tUSD payment and a 60 tUSD refund. Each step links to its receipt on PharosScan.
 
 The replay uses recorded transactions. Both participants paid their own gas in this run.
+
+## Sponsored run completed
+
+The organizer audited and funded v2. Create, fund, deliver, approve, release and refund are confirmed with unchanged sender balances and sponsor-paid gas. [Inspect receipts and fees](docs/SPONSORED_FINAL.md) or run `node scripts/verify-sponsored.mjs`.
 
 ## Track 1 review
 
@@ -25,10 +37,10 @@ The corrected sponsor, source matching script and exit tests are documented in [
 | Account B sponsored control | Confirmed using the official ChallengeSponsor and reference app |
 | Identity and call isolation | Confirmed on-chain |
 | Exact quota and quota + 1 | Read-only policy checks at a fixed block |
-| InvoiceForge sponsored lifecycle | Pending sponsor funding |
+| InvoiceForge sponsored lifecycle | Six successful native 0x53 actions on v2 |
 | Explorer source verification | Pending after the explorer verification endpoint returned HTTP 403 |
 
-The previous sponsor's recorded locked balance was 0.005 PHRS. Its invoice creation attempt was rejected with `TX_SPONSOR_BELOW_WATER_LEVEL`. The app reads the current balance from the registry. The organizer specified 45 PROS for a 2 gwei cap. The corrected sponsor uses 2 gwei and currently has no funds locked.
+The previous sponsor's recorded locked balance was 0.005 PHRS. Its invoice creation attempt was rejected with `TX_SPONSOR_BELOW_WATER_LEVEL`. The app reads the current balance from the registry. The organizer specified 45 PROS for a 2 gwei cap. The corrected sponsor uses 2 gwei and received 45 PROS from the organizer; the live panel shows its current balance.
 
 ## Run locally
 
@@ -71,7 +83,7 @@ The policy reserves `gasLimit × maxFeePerGas`. That reservation is different fr
 5. The client approves the milestone, then either participant releases it.
 6. The client can cancel undelivered work after all delivered milestones are settled.
 
-The current token is **InvoiceForge Test USD (tUSD)**, a demonstration token with no monetary or redemption value. Token approval is a self-paid setup transaction. The hosted invoice actions will need sufficient sponsor funding before this gasless flow can complete.
+The current token is **InvoiceForge Test USD (tUSD)**, a demonstration token with no monetary or redemption value. Token approval is a self-paid setup transaction. The configured challenge wallets have completed this gasless flow. New wallets need an allocation from the sponsor owner.
 
 Native signing requires a wallet that supports unprefixed `eth_sign`. The app checks the recovered signer before sending. Wallets that reject or prefix this method need the local signer described below.
 
@@ -125,6 +137,6 @@ npx tsx scripts/send.ts request.json
 
 Keep wallet packs and private keys outside the repository. The hosted app does not accept private keys. If submission returns an unresolved transaction hash, look up that hash before retrying.
 
-## Remaining work
+## Submission status
 
-Fund the custom sponsor, record the sponsored invoice lifecycle, and complete explorer source verification. The existing self-paid receipts and Phase 0 proofs remain independently checkable while those steps are pending.
+The custom sponsored run and proof pack are complete. Explorer source verification still returns HTTP 403; the organizer independently approved the source/bytecode audit. Keep sponsor funds locked until judging finishes. Final form submission remains to be confirmed.

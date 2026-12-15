@@ -3,6 +3,7 @@ import isolation from "../docs/evidence/challenge-01-isolation.json";
 import ledger from "../docs/evidence/challenge-02-ledger-forensics.json";
 import exact from "../docs/evidence/exact-budget.json";
 import lifecycle from "../docs/evidence/invoice-selfpaid-lifecycle.json";
+import sponsored from "../docs/evidence/invoice-sponsored-v2.json";
 import ProofReader from "./ProofReader";
 import deployment from "../deployments.json";
 const scan = "https://atlantic.pharosscan.xyz";
@@ -78,8 +79,9 @@ export default function Evidence() {
   return (
     <div className="judge-panel">
       <div className="alertbar">
-        Self-paid run completed. Sponsored run pending sponsor funding.
+        V2 sponsored lifecycle complete. Organizer audit and funding confirmed.
       </div>
+      <section><h2>V2 · Sponsored invoice lifecycle</h2><p>All six actions confirmed with type 0x53. Sender balances stayed unchanged and registry balance decreased by the actual gas fee.</p>{heading}{sponsored.filter(r=>r.paymentMode==="SPONSORED").map(r=>row(labels[r.label],"Success",r.budgetBefore!,r.budgetAfter!,r.actualFeeWei!,"Sponsor",r.hash))}<a href="https://github.com/rajdeblol/invoiceforge/blob/main/docs/SPONSORED_FINAL.md">Final sponsored proof pack ↗</a></section>
       <section>
         <h2>Phase 0 · Native 0x53 sponsorship</h2>
         <p>

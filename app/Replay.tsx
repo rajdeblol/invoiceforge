@@ -180,8 +180,8 @@ export function Replay({ go }: { go: (tab: Section) => void }) {
         <div className="replay-header">
           <h2>Payment replay</h2>
           <span>Invoice #0001 · Self-paid gas</span>
-          <button className="proofLink" onClick={() => go("evidence")}>
-            All evidence <Icon name="arrow" />
+          <button className="proofLink" onClick={() => go("judge")}>
+            Judge review <Icon name="arrow" />
           </button>
         </div>
         <div className="sequence">
