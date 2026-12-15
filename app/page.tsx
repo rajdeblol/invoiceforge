@@ -103,8 +103,7 @@ function friendly(error: unknown): Notice {
   )
     text =
       "Not enough sponsor balance. Please try again after the pool is funded.";
-  else if (/cooldown/i.test(detail))
-    text = "Please wait for your sponsorship cooldown to finish.";
+
   else if (/simulate|simulation|revert|policy/i.test(detail))
     text =
       "This action is unavailable. Refresh the invoice and check your sponsorship allowance.";
@@ -144,7 +143,6 @@ export default function Page() {
     credit: bigint;
     used: bigint;
     limit: bigint;
-    readyAt: bigint;
   }>();
   const [amounts, setAmounts] = useState(["", ""]);
   const [approval, setApproval] = useState<bigint>(0n);
@@ -192,24 +190,11 @@ export default function Page() {
   async function refreshQuota(user: Address) {
     const request = ++quotaRequest.current;
     const block = await reader.getBlock();
-    const [record, duration, readyAt, allowance] = await Promise.all([
+    const [record, allowance] = await Promise.all([
       reader.readContract({
         address: sponsor,
         abi: sponsorAbi,
         functionName: "users",
-        args: [user],
-        blockNumber: block.number,
-      }),
-      reader.readContract({
-        address: sponsor,
-        abi: sponsorAbi,
-        functionName: "epochSeconds",
-        blockNumber: block.number,
-      }),
-      reader.readContract({
-        address: sponsor,
-        abi: sponsorAbi,
-        functionName: "nextCallAt",
         args: [user],
         blockNumber: block.number,
       }),
@@ -221,7 +206,7 @@ export default function Page() {
         blockNumber: block.number,
       }),
     ]);
-    const [limit, credit, epoch, used] = record as [
+    const [limit, credit, , used] = record as [
       bigint,
       bigint,
       bigint,
@@ -232,7 +217,6 @@ export default function Page() {
       limit,
       credit,
       used: used,
-      readyAt: readyAt as bigint,
     });
     setApproval(allowance);
   }
@@ -729,15 +713,7 @@ export default function Page() {
                     max={Number(quota.limit) || 1}
                     aria-label="Calls used"
                   />
-                  {quota.readyAt > BigInt(Math.floor(Date.now() / 1000)) && (
-                    <p>
-                      Cooldown until{" "}
-                      {new Date(
-                        Number(quota.readyAt) * 1000,
-                      ).toLocaleTimeString()}
-                      . Refresh status to check again.
-                    </p>
-                  )}
+
                 </>
               ) : (
                 <p>Allowance unavailable. Refresh status to retry.</p>
@@ -750,7 +726,7 @@ export default function Page() {
           <div className="create-layout">
             <form className="invoice-form" onSubmit={create}>
               <fieldset disabled={busy}>
-                <h2>Invoice details</h2>
+                <h2>Invoice details</h2><p className="problem">Delivered work requires client approval. This escrow has no rejection or timeout refund. The due date does not release or refund funds automatically.</p>
                 <label>
                   Client wallet address
                   <input
@@ -982,7 +958,7 @@ export default function Page() {
                 </div>
               </div>
             )}
-            <h3>Milestones</h3>
+            <p className="problem">Delivered milestones remain locked until client approval and release. There is no rejection or timeout path in this deployed escrow.</p><h3>Milestones</h3>
             <div className="milestone-list">
               {active.milestones.map((m, index) => (
                 <article key={index}>

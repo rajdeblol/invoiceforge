@@ -1,42 +1,52 @@
-> Final update — [Sponsored lifecycle completed](SPONSORED_FINAL.md). Six successful v2 sponsored actions, organizer source audit passed, funding confirmed. Earlier pending statements below are historical.
-
-> Active deployment update — See [Track 1 checklist](TRACK1_CHECKLIST.md). Sponsor v2 is 0x83703De5C96836f880B67b60D1DA11092E942A47, cap 2 gwei, funding target 45 PROS. Previous sponsor balances and errors below are historical. The corrected pool is unfunded.
-
 # InvoiceForge submission proof
 
-Phase 0 official ChallengeSponsor evidence is confirmed and independently reproducible using node scripts/verify-evidence.mjs. The evidence JSON files include canonical receipts, account balance snapshots, sponsor approval decisions and quota reservations.
+## Current v2 result
 
-Account B control is 0xa8c5b9a38402db299b37d5d74b957b681bae3cd786a9ab5001bac6ccd7919238.
+InvoiceForgeSponsor **0x83703De5C96836f880B67b60D1DA11092E942A47** completed six native 0x53 invoice actions successfully. Create, fund, deliver, approve, release and refund receipts are in the [final sponsored proof pack](SPONSORED_FINAL.md).
 
-The official identity and call isolation script recorded C spoofing and A tampering declines, with A's quota intact. The ledger script recorded an approved application revert and a self-paid direct willPay call. Exact-budget and plus-one are policy eth_call probes; gasLimit=1 deliberately isolates the comparison and cannot execute a native transaction.
+The organizer approved the source/deployed-bytecode match at commit b77de65 and locked 45 PROS at a 2 gwei cap. Funding is confirmed in [block 34648609](https://atlantic.pharosscan.xyz/tx/0x1fb814372f34308b383a3493bf10ad75c71c593b257e07a9346dcaf052ddc6c3).
 
-## InvoiceForge deployment
+| Result | Evidence |
+| --- | --- |
+| 100 tUSD funded, 40 released, 60 refunded | [Six successful sponsored receipts](SPONSORED_FINAL.md) |
+| Sender balances unchanged | [Independent historical balance checks](evidence/sponsored-verification.json) |
+| Sponsor paid 0.000695719 PROS | [Receipt and registry balance reconciliation](evidence/invoice-sponsored-v2.json) |
+| No pending withdrawal; vault retained for judging | [Post-run registry snapshot](evidence/sponsor-v2-funded-preflight.json) |
+| Public source matches deployment | [Deployment comparison](evidence/deployment-match-v2.json) |
+| Registry full exit and owner recovery | [Track 1 checklist](TRACK1_CHECKLIST.md) |
 
-Deployment addresses and hashes are in deployments.json. The token is permissionless InvoiceForge Test USD (tUSD), a demonstration asset with no monetary or redemption value. Its code supports mint, approval and ERC-20 transfers.
+Remaining locked balance immediately after the recorded run was 44.999304281 PROS. Read the live panel for current values.
 
-The custom pool has 0.005 native test tokens locked. The native invoice creation attempt was rejected before inclusion with TX_SPONSOR_BELOW_WATER_LEVEL (164). Invoice lifecycle sponsorship evidence is NOT_RUN. No claim is made that local policy approval guarantees admission. A larger vault balance or organizer-approved sponsorship is needed.
+## Phase 0 requirements
 
-## Verification status
+The official ChallengeSponsor tests are separate from the custom v2 run.
 
-Both contracts were submitted through the official explorer UI using Solidity 0.8.24+commit.e11b9ed9, optimizer 200 runs, Paris EVM and exact Standard JSON source. The UI POST failed with Failed to fetch. Direct API multipart submissions returned HTTP 403. Source verification remains pending. Creation bytecode and ABI-encoded constructor arguments independently match the canonical deployment transactions. Responses and input bundles are in verification/.
+- [Account B control](evidence/b-control.json) succeeded with sponsor-paid gas.
+- [Identity spoof and altered call](evidence/challenge-01-isolation.json) declined sponsorship with unchanged quotas.
+- [Exact budget and +1 wei](evidence/exact-budget.json) are policy eth_call checks at block 34510766. They use gasLimit=1 and do not prove executable transaction acceptance.
+- [Ledger forensics](evidence/challenge-02-ledger-forensics.json) demonstrates quota spending on an approved application revert and independent B accounting.
 
-This package still requires a funded custom pool, sponsored invoice lifecycle receipts and explorer source verification before final submission.
+The [earlier self-paid invoice run](evidence/invoice-selfpaid-lifecycle.json) remains available as supplemental evidence.
 
-## Confirmed invoice lifecycle (self-paid)
+## Independently verify
 
-This run exercises the deployed InvoiceEscrow using tUSD. These receipts prove application behavior with sender-paid gas. Native custom-sponsor lifecycle evidence remains pending pool funding.
+```sh
+npm ci
+node scripts/verify-sponsored.mjs
+node scripts/verify-evidence.mjs
+forge build
+node scripts/verify-deployment.mjs
+node scripts/check-sponsor.mjs
+```
 
-| Step | Evidence | Hash | Actual gas fee (wei) | Sponsor credit |
-|---|---|---|---|---|
-| create | ON_CHAIN / SELF_PAID | [0x0a0aebf9daaa228ff2b989854db7bd44d36a1ffb5ac77332971b64cafadf13d7](https://atlantic.pharosscan.xyz/tx/0x0a0aebf9daaa228ff2b989854db7bd44d36a1ffb5ac77332971b64cafadf13d7) | 233558000000000 | 10000000000000000 → 10000000000000000 |
-| fund | ON_CHAIN / SELF_PAID | [0x9afffcd03506e6796bd6750a96870001caaaa67df11ccf176f8f6836b136cd10](https://atlantic.pharosscan.xyz/tx/0x9afffcd03506e6796bd6750a96870001caaaa67df11ccf176f8f6836b136cd10) | 89775000000000 | 10000000000000000 → 10000000000000000 |
-| deliver | ON_CHAIN / SELF_PAID | [0x7d1f57929f807d0cabdb4a7fb7cbc0973a9f73d7bf204d57b156f91eaac58558](https://atlantic.pharosscan.xyz/tx/0x7d1f57929f807d0cabdb4a7fb7cbc0973a9f73d7bf204d57b156f91eaac58558) | 52237000000000 | 10000000000000000 → 10000000000000000 |
-| approve | ON_CHAIN / SELF_PAID | [0x83cbd8155db28f8d924613d27db11c88453cad19e53c3d6c0cfb64594df3fb45](https://atlantic.pharosscan.xyz/tx/0x83cbd8155db28f8d924613d27db11c88453cad19e53c3d6c0cfb64594df3fb45) | 35104000000000 | 10000000000000000 → 10000000000000000 |
-| release | ON_CHAIN / SELF_PAID | [0x2db7aed54a16435f5a42899edac38aff9b72da978fa13d3b29bf2adfd3ddbc6f](https://atlantic.pharosscan.xyz/tx/0x2db7aed54a16435f5a42899edac38aff9b72da978fa13d3b29bf2adfd3ddbc6f) | 74461000000000 | 10000000000000000 → 10000000000000000 |
-| cancel remainder | ON_CHAIN / SELF_PAID | [0xc5b74a1392c0d2596bba931123ab162c873b25686685404ce89c65a90b291ad5](https://atlantic.pharosscan.xyz/tx/0xc5b74a1392c0d2596bba931123ab162c873b25686685404ce89c65a90b291ad5) | 63088000000000 | 10000000000000000 → 10000000000000000 |
+Receipt verification is read-only and requires no private keys.
 
-The sender paid the execution fee. The custom sponsor credit remained unchanged at every step. Receipt objects, sender balance snapshots and before/after sponsor credit are in docs/evidence/invoice-selfpaid-lifecycle.json.
+## Scope
 
-## ChallengeSponsor scope
+The test token has no monetary or redemption value. Mint and token approval are self-paid setup transactions. Sponsor credit reserves the worst-case fee without automatically reconciling unused headroom; actual registry settlement is independently verified.
 
-Live allowedTarget is 0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983 and allowedSelector is 0xa444f5e9 (run(uint256)). InvoiceEscrow operations are outside that policy. No invoice transaction was broadcast through ChallengeSponsor.
+The deployed escrow has no delivery-rejection or timeout path. Delivered, unapproved work can remain locked if the client does not approve. dueDate is informational after creation. This limitation is not fixed by the successful happy-path receipts.
+
+Explorer source verification returns HTTP 403; the organizer independently approved the source/bytecode audit. Inputs and response records are in verification/.
+
+A successful preflight is not binding. State may change before inclusion. Registry admission rejection produces no included receipt or execution fee; an included sponsor decline charges the sender, and an approved application revert charges the sponsor.

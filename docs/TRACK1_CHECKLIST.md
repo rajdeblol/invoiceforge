@@ -1,12 +1,10 @@
-> Final update — [Sponsored lifecycle completed](SPONSORED_FINAL.md). Six successful v2 sponsored actions, organizer source audit passed, funding confirmed. Earlier pending statements below are historical.
-
 # Track 1 review
 
 The audit used organizer starter commit 1f17005 and its SPONSOR_POLICY_NOTES.md and skills/pharos-sponsored-tx/SKILL.md.
 
 ## Active deployment
 
-InvoiceForgeSponsor v2 is **0x83703De5C96836f880B67b60D1DA11092E942A47**. The escrow and tUSD contracts are unchanged. Please fund this new sponsor address, not the previous deployment.
+InvoiceForgeSponsor v2 is **0x83703De5C96836f880B67b60D1DA11092E942A47**. The escrow and tUSD contracts are unchanged. The organizer audited this deployment and funded it with 45 PROS.
 
 The previous sponsor used timestamps for quota periods and cooldown, and wrote a shared reservation counter. These conflicted with the organizer guidance. V2 removes time-based policy decisions and shared writes. Each sender has persistent credit and a call limit. The owner explicitly resets a sender's allocation with configureUser. There is no automatic daily refill or cooldown. Compatibility getters for epochSeconds, cooldown, nextCallAt and ledger.committed remain but do not drive authorization.
 
@@ -23,9 +21,9 @@ The previous sponsor used timestamps for quota periods and cooldown, and wrote a
 | Exact credit and one wei below required reservation | testExactCreditAndPlusOne |
 | Owner resets quota explicitly | testOwnerReset |
 | Registry full exit and owner recovery | RegistryExitTest on Atlantic fork with Cancun execution |
-| Real-sender willPay and application preview | docs/evidence/sponsor-v2-preflight.json |
-| Funding | Pending; corrected pool currently has zero locked balance |
-| Sponsored invoice lifecycle | Not run on v2; waiting for funding |
+| Real-sender willPay and application preview | docs/evidence/sponsor-v2-funded-preflight.json |
+| Funding | Confirmed 45 PROS organizer funding; post-run balance 44.999304281 PROS |
+| Sponsored invoice lifecycle | Six native 0x53 actions confirmed; see SPONSORED_FINAL.md |
 | Explorer verification | Retried; see verification response files |
 
 The exit fork test rejects partial withdrawal and an unauthorized caller, requests the full balance, rejects an early claim, advances to the ready block, and verifies the owner receives the funds and the withdrawal clears. It does not move live funds. Cancun execution is necessary for the registry's opcodes; our own deployed contracts are compiled for Paris.
@@ -37,6 +35,7 @@ npm ci
 forge build
 node scripts/verify-deployment.mjs
 node scripts/check-sponsor.mjs
+node scripts/verify-sponsored.mjs
 npm test
 forge test --match-contract RegistryExitTest --fork-url https://atlantic.dplabs-internal.com --evm-version cancun -vv
 ```

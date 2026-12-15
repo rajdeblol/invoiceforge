@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { concatHex, fromRlp, padHex, keccak256, recoverAddress, toRlp, type Hex } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
-import { signSponsored } from './codec0x53';
+import { signSponsored } from './native';
 test('contract-payer envelope recovers the signer over the eleven unsigned fields', async () => {
   const account = privateKeyToAccount(generatePrivateKey());
   const tx = {nonce: 0n, gas: 180000n, maxFee: 3n, tip: 1n, target: account.address, sponsor: account.address, data: '0x12345678' as Hex};

@@ -34,3 +34,9 @@ The organizer approved the source/deployed-bytecode audit at commit b77de65 and 
 Watch the 30-second film, test exact-credit and one-wei-over cases in the local playground, verify a recorded receipt against RPC, then inspect the live pool and sample preflight.
 
 The playground is explicitly a simulation. It does not broadcast transactions or guarantee admission. The film is a silent motion explainer with captions.
+
+## Execution and escrow limits
+
+State may change after preflight and before inclusion. Registry admission rejection has no included transaction or execution fee. An included sponsor decline charges the sender; an approved application revert charges the sponsor. Policy credit is separate from the registry vault and reserves worst-case fees without automatic headroom refunds.
+
+The currently deployed escrow does not implement rejection or timeout for delivered work. If the client never approves, funds can remain locked. dueDate is informational after creation.

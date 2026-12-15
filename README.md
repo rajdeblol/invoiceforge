@@ -45,7 +45,7 @@ No wallet or private key is needed to review the project. The dashboard's separa
 | Independent sender accounting | No shared storage writes in `willPay` | [Disjoint-slot test](test/Sponsor.t.sol) |
 | Recoverable registry funds | Owner-only full exit and delayed claim | [Atlantic fork exit test](test/RegistryExit.t.sol) |
 
-An approval reserves `gasLimit × maxFeePerGas` from the wallet's credit. Actual gas settlement is measured from receipts and registry balances. An approved call that later reverts can still consume both gas and quota.
+An approval reserves `gasLimit × maxFeePerGas` from the wallet's credit. Unused reservation headroom is intentionally not refunded to wallet credit; this conservative authorization budget bounds sponsor exposure, while the registry settles only actual gas. Actual gas settlement is measured from receipts and registry balances. An approved call that later reverts can still consume both gas and quota.
 
 Limits persist until the owner resets an allocation. There is no automatic daily refill. Preflight reduces predictable failures; execution can still fail if state changes before inclusion.
 
@@ -96,7 +96,7 @@ node scripts/verify-evidence.mjs
 
 The receipt scripts are read-only. They check recorded evidence without sending transactions. `PHAROS_RPC_URL` can select another Atlantic endpoint.
 
-The local suite has 12 passing tests. The registry exit test is skipped without an Atlantic fork. Run it separately:
+The deployed-path suite has 13 tests; five additional tests cover an explicitly undeployed delivery-rejection proposal. The registry exit test is skipped without an Atlantic fork. Run it separately:
 
 ```sh
 forge test --match-contract RegistryExitTest \
@@ -125,6 +125,10 @@ Pharos Atlantic · chain **688689**
 See [the development guide](docs/DEVELOPMENT.md) for invoice setup, wallet compatibility, local signing and deploying a separate instance.
 
 New wallets need an allocation from the sponsor owner. Native signing requires unprefixed `eth_sign`; the app verifies the recovered signer. Wallets without that support can use the local signer. Private keys never enter the hosted app.
+
+## Escrow settlement scope
+
+The deployed escrow requires client approval after delivery and has no reject or timeout path. If the client does not approve, delivered work can remain unpaid and locked. dueDate is informational after creation. A [tested rejection proposal](proposals/) is available for review but is not deployed or supported by the funded sponsor.
 
 ## Review resources
 
