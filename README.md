@@ -1,140 +1,134 @@
 # InvoiceForge
 
-Milestone payments for freelancers, with gas sponsorship on Pharos Atlantic.
+**Milestone escrow for freelancers. Native gas sponsorship on Pharos Atlantic.**
 
-A client funds an invoice upfront. The freelancer delivers each milestone, the client approves it, and either participant can release the approved payment. InvoiceForge adds a sponsor policy and a preflight check so eligible users can make those calls without paying gas themselves.
+A client deposits the project payment upfront. The freelancer delivers each milestone, the client approves it, and either participant can release the approved amount. InvoiceForge covers eligible transaction fees while giving the sponsor control over who can spend its gas budget.
 
-[Open the app](https://invoiceforge-mu.vercel.app/) · [Read the evidence](docs/SUBMISSION_PROOF.md) · [Inspect sponsorship](https://invoiceforge-mu.vercel.app/#quota)
+[Live app](https://invoiceforge-mu.vercel.app/) · [Judge review](https://invoiceforge-mu.vercel.app/#judge) · [Sponsored receipts](docs/SPONSORED_FINAL.md) · [30-second demo](https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4)
 
-## 30-second demo
+## A complete payment, on-chain
 
-[![Watch the InvoiceForge demo](public/demo/poster.jpg)](https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4)
+The final v2 sponsor paid for **six successful native `0x53` transactions**—create, fund, deliver, approve, release and refund.
 
-[Watch with captions and judge tools](https://invoiceforge-mu.vercel.app/#judge) · [Download the MP4](public/demo/invoiceforge.mp4)
-
-The motion demo explains the completed sponsored flow and sponsorship protections. See [final sponsored receipts](docs/SPONSORED_FINAL.md).
-
-## Try it without a wallet
-
-Select **Watch replay** on the dashboard. It follows a real 100 tUSD invoice through funding, delivery, approval, a 40 tUSD payment and a 60 tUSD refund. Each step links to its receipt on PharosScan.
-
-The replay uses recorded transactions. Both participants paid their own gas in this run.
-
-## Sponsored run completed
-
-The organizer audited and funded v2. Create, fund, deliver, approve, release and refund are confirmed with unchanged sender balances and sponsor-paid gas. [Inspect receipts and fees](docs/SPONSORED_FINAL.md) or run `node scripts/verify-sponsored.mjs`.
-
-## Track 1 review
-
-The corrected sponsor, source matching script and exit tests are documented in [TRACK1_CHECKLIST.md](docs/TRACK1_CHECKLIST.md). The old sponsor is archived. Wallet limits now persist until an owner reset; there are no timestamp-based policy decisions or shared writes in willPay.
-
-## What works today
-
-| Part | Status |
+| Recorded result | Amount |
 | --- | --- |
-| Create, fund, deliver, approve and release | Completed on Atlantic with self-paid gas |
-| Refund an undelivered milestone | Completed on Atlantic |
-| Account B sponsored control | Confirmed using the official ChallengeSponsor and reference app |
-| Identity and call isolation | Confirmed on-chain |
-| Exact quota and quota + 1 | Read-only policy checks at a fixed block |
-| InvoiceForge sponsored lifecycle | Six successful native 0x53 actions on v2 |
-| Explorer source verification | Pending after the explorer verification endpoint returned HTTP 403 |
+| Client deposited into escrow | 100 tUSD |
+| Approved work paid to freelancer | 40 tUSD |
+| Undelivered work refunded to client | 60 tUSD |
+| Gas paid by the sponsor across all six actions | 0.000695719 PROS |
+| Native balance change for each sender during these actions | 0 |
 
-The previous sponsor's recorded locked balance was 0.005 PHRS. Its invoice creation attempt was rejected with `TX_SPONSOR_BELOW_WATER_LEVEL`. The app reads the current balance from the registry. The organizer specified 45 PROS for a 2 gwei cap. The corrected sponsor uses 2 gwei and received 45 PROS from the organizer; the live panel shows its current balance.
+Minting tUSD and approving the escrow were separate, self-paid setup transactions. tUSD is a test token with no monetary or redemption value.
 
-## Run locally
+The organizer approved the v2 source/deployed-bytecode match at commit [b77de65](https://github.com/rajdeblol/invoiceforge/tree/b77de65) and [funded its registry vault with 45 PROS](https://atlantic.pharosscan.xyz/tx/0x1fb814372f34308b383a3493bf10ad75c71c593b257e07a9346dcaf052ddc6c3). The vault uses a 2 gwei cap.
 
-Use Node.js 22 or newer and [Foundry](https://getfoundry.sh/).
+## Review it in 90 seconds
+
+[![Watch the 30-second InvoiceForge motion demo](public/demo/poster.jpg)](https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4)
+
+1. **Watch the film.** A silent, captioned overview of the payment flow and sponsor protections.
+2. **Try a boundary.** In [Judge Review](https://invoiceforge-mu.vercel.app/#judge), select **Exact credit**, then **Reservation 1 wei over credit**. This is a labelled local simulation.
+3. **Verify a receipt.** Select a recorded invoice action and click **Verify receipt** to check canonical inclusion, execution, fees and available gas-payer evidence against Atlantic RPC.
+4. **Inspect readiness.** The live panel reads the vault balance, cap and pending withdrawal, and simulates a sample invoice call.
+
+No wallet or private key is needed to review the project. The dashboard's separate **Watch replay** feature follows the earlier self-paid invoice; the judge page links the final sponsored run.
+
+## What protects the sponsor?
+
+| Protection | Implementation | Evidence |
+| --- | --- | --- |
+| Only permitted escrow calls | Target and function-selector allowlist | [Sponsor contract](contracts/InvoiceForgeSponsor.sol) |
+| Each wallet spends its own allocation | Independent credit and call limits | [Isolation tests](test/Sponsor.t.sol) |
+| Bounded reservation per action | Gas limit, gas-price cap and fee cap | [Quota boundary tests](test/Sponsor.t.sol) |
+| Predictable failures stopped before signing | Registry checks, sponsor simulation and application simulation | [Preflight](sdk/preflight.ts) |
+| Deterministic authorization | No timestamp-dependent decisions or external calls in the policy path | [Track 1 audit](docs/TRACK1_CHECKLIST.md) |
+| Independent sender accounting | No shared storage writes in `willPay` | [Disjoint-slot test](test/Sponsor.t.sol) |
+| Recoverable registry funds | Owner-only full exit and delayed claim | [Atlantic fork exit test](test/RegistryExit.t.sol) |
+
+An approval reserves `gasLimit × maxFeePerGas` from the wallet's credit. Actual gas settlement is measured from receipts and registry balances. An approved call that later reverts can still consume both gas and quota.
+
+Limits persist until the owner resets an allocation. There is no automatic daily refill. Preflight reduces predictable failures; execution can still fail if state changes before inclusion.
+
+## Proofs and their scope
+
+| Evidence | What it establishes |
+| --- | --- |
+| [Final v2 sponsored lifecycle](docs/SPONSORED_FINAL.md) | Six successful invoice actions, unchanged sender balances and sponsor-paid gas |
+| [Account B control](docs/evidence/b-control.json) | Successful sponsorship on the official reference app |
+| [Phase 0 isolation](docs/evidence/challenge-01-isolation.json) | Identity-spoof and altered-call declines with protected quotas |
+| [Exact quota and +1 checks](docs/evidence/exact-budget.json) | Read-only policy comparisons at a fixed block |
+| [Ledger forensics](docs/evidence/challenge-02-ledger-forensics.json) | Who pays for an approved revert versus a direct call |
+| [Deployment comparison](docs/evidence/deployment-match-v2.json) | Matching creation input and runtime outside constructor immutable slots |
+
+The Phase 0 exact-budget probes use a gas limit of 1 to isolate the comparison. They do not demonstrate executable transaction acceptance. The official ChallengeSponsor proofs and InvoiceForge v2 receipts are separate runs.
+
+## Run and verify
+
+Use **Node.js 22 or newer** and [Foundry](https://getfoundry.sh/).
 
 ```sh
+git clone https://github.com/rajdeblol/invoiceforge.git
+cd invoiceforge
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Viewing the dashboard, replay and evidence does not require private keys or environment variables.
+Open http://localhost:3000. Public review features require no environment variables.
 
 ```sh
 npm run typecheck
 npm test
 npm run build
+
+# Verify the final sponsored receipts against Atlantic.
+node scripts/verify-sponsored.mjs
+
+# Rebuild with the deployment settings and compare bytecode.
+forge build
+node scripts/verify-deployment.mjs
+
+# Check the current sponsor and sample invoice policy.
+node scripts/check-sponsor.mjs
+
+# Verify earlier Phase 0 and self-paid receipts.
 node scripts/verify-evidence.mjs
 ```
 
-The tests cover the escrow lifecycle, delivery protection, sponsor caps, account isolation, transaction encoding and fee attribution. The verification script checks recorded transactions against Atlantic RPC, including receipt status, canonical inclusion and fees. It sends no transactions.
+The receipt scripts are read-only. They check recorded evidence without sending transactions. `PHAROS_RPC_URL` can select another Atlantic endpoint.
 
-Set `PHAROS_RPC_URL` for the verification script if you need another Atlantic endpoint.
+The local suite has 12 passing tests. The registry exit test is skipped without an Atlantic fork. Run it separately:
 
-## How sponsorship works
+```sh
+forge test --match-contract RegistryExitTest \
+  --fork-url https://atlantic.dplabs-internal.com \
+  --evm-version cancun -vv
+```
 
-A wallet first activates on Atlantic with an ordinary transaction. Subsequent eligible invoice calls use Pharos native type `0x53` transactions. Users still sign every action.
+The fork test advances blocks locally and moves no live funds. Run `forge build` again with the default Paris settings before comparing deployed bytecode.
 
-The sponsor limits calls to the escrow contract and its allowed functions. Each wallet has its own credit and call count. Gas limits, fee caps and per-wallet call limits bound what an approved request can consume.
+## Contracts
 
-Before signing, the SDK checks registry state and simulates both the sponsor decision and the invoice call. This catches predictable failures before broadcast. State can change after simulation, and an included application revert can still spend sponsor gas and quota.
-
-The policy reserves `gasLimit × maxFeePerGas`. That reservation is different from the fee actually charged. The evidence includes both quota snapshots and receipt-based fee attribution.
-
-## Make an invoice
-
-1. Connect the freelancer wallet on Pharos Atlantic, chain **688689**.
-2. Enter a distinct client wallet, due date and milestone amounts.
-3. The client obtains tUSD from the test token's public mint function and approves the escrow to spend the invoice amount.
-4. The client funds escrow. The freelancer marks a milestone delivered.
-5. The client approves the milestone, then either participant releases it.
-6. The client can cancel undelivered work after all delivered milestones are settled.
-
-The current token is **InvoiceForge Test USD (tUSD)**, a demonstration token with no monetary or redemption value. Token approval is a self-paid setup transaction. The configured challenge wallets have completed this gasless flow. New wallets need an allocation from the sponsor owner.
-
-Native signing requires a wallet that supports unprefixed `eth_sign`. The app checks the recovered signer before sending. Wallets that reject or prefix this method need the local signer described below.
-
-## Deployed contracts
-
-All addresses are on Pharos Atlantic.
+Pharos Atlantic · chain **688689**
 
 | Contract | Address |
 | --- | --- |
 | InvoiceEscrow | [0x15D28cB58d1531EA759FC6bF0447f261655Db3d3](https://atlantic.pharosscan.xyz/address/0x15D28cB58d1531EA759FC6bF0447f261655Db3d3) |
-| InvoiceForgeSponsor | [0x83703De5C96836f880B67b60D1DA11092E942A47](https://atlantic.pharosscan.xyz/address/0x83703De5C96836f880B67b60D1DA11092E942A47) |
+| InvoiceForgeSponsor v2 | [0x83703De5C96836f880B67b60D1DA11092E942A47](https://atlantic.pharosscan.xyz/address/0x83703De5C96836f880B67b60D1DA11092E942A47) |
 | TestUSD | [0x3E0558d69Cc7a93FB55437cc857e921aedF82a60](https://atlantic.pharosscan.xyz/address/0x3E0558d69Cc7a93FB55437cc857e921aedF82a60) |
 
-[deployments.json](deployments.json) records deployment and configuration transactions. [verification/](verification/) contains the exact compiler inputs and constructor arguments.
+[Deployment manifest](deployments.json) · [Compiler inputs](verification/) · [Full proof index](docs/SUBMISSION_PROOF.md)
 
-## Review the proofs
+## Build on it
 
-Start with [SUBMISSION_PROOF.md](docs/SUBMISSION_PROOF.md). It links every invoice receipt and documents the remaining work.
+`app/` contains the Next.js interface. `contracts/` holds the escrow, sponsor and test token. `sdk/` provides native encoding, guarded signing and fee attribution. Recorded evidence lives in `docs/evidence/`.
 
-- [Account B control](docs/evidence/b-control.json) records a sponsored transaction on the official reference app.
-- [Identity and call isolation](docs/evidence/challenge-01-isolation.json) records declined requests and unchanged quota.
-- [Ledger forensics](docs/evidence/challenge-02-ledger-forensics.json) compares sponsored reverts with sender-paid calls.
-- [Quota boundary checks](docs/evidence/exact-budget.json) compare the exact available budget with one wei over it.
-- [Invoice receipts](docs/evidence/invoice-selfpaid-lifecycle.json) include the full self-paid lifecycle and balance snapshots.
+See [the development guide](docs/DEVELOPMENT.md) for invoice setup, wallet compatibility, local signing and deploying a separate instance.
 
-The exact-budget checks use a gas limit of 1 to isolate the policy comparison. They do not prove that an executable native transaction would be accepted. The official ChallengeSponsor is restricted to its reference app and cannot sponsor InvoiceForge's escrow.
+New wallets need an allocation from the sponsor owner. Native signing requires unprefixed `eth_sign`; the app verifies the recovered signer. Wallets without that support can use the local signer. Private keys never enter the hosted app.
 
-## Project layout
+## Current limitations
 
-| Directory | Contents |
-| --- | --- |
-| `app/` | Next.js dashboard, invoice flow, replay and evidence views |
-| `contracts/` | Escrow, sponsor policy and test token |
-| `sdk/` | Native transaction encoding, preflight, signing and fee attribution |
-| `test/` | Foundry contract tests |
-| `scripts/` | Deployment, local signing and receipt verification |
-| `docs/evidence/` | Recorded receipts and quota snapshots |
-| `verification/` | Explorer verification inputs |
-
-## Deploy your own contracts
-
-Run `forge build`, set `PRIVATE_KEY_A` and `PRIVATE_KEY_B` in your local environment, then run `node scripts/deploy.mjs`. The script writes and resumes from `deployments.json`. Use a fresh checkout without that manifest when deploying a separate instance.
-
-Deployments use ordinary gas. Policy credit allocations do not fund the registry pool. Fund the pool separately and confirm the network water-level requirement before attempting sponsored calls.
-
-For local signing, create a JSON request containing `sponsor`, `target` and hex-encoded `data`. Set `INVOICEFORGE_SIGNER_KEY` locally, then run:
-
-```sh
-npx tsx scripts/send.ts request.json
-```
-
-Keep wallet packs and private keys outside the repository. The hosted app does not accept private keys. If submission returns an unresolved transaction hash, look up that hash before retrying.
-
+- Explorer source verification returns HTTP 403. The organizer's source/bytecode audit passed, and the exact inputs and independent comparison script are public.
+- This is a testnet demonstration. It uses tUSD and does not claim production readiness or a security audit of the full application.
+- The sponsor vault stays locked through judging. Live balances may change as eligible transactions use it.
 
