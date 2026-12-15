@@ -27,3 +27,8 @@ npx tsx scripts/send.ts request.json
 
 Keep wallet packs and private keys outside the repository. The hosted app does not accept private keys. If submission returns an unresolved transaction hash, look up that hash before retrying.
 
+## Deployment and review notes
+
+- Explorer source verification returns HTTP 403. The organizer's source/bytecode audit passed, and the exact inputs and independent comparison script are public.
+- This is a testnet demonstration. It uses tUSD and does not claim production readiness or a security audit of the full application.
+- The sponsor vault stays locked through judging. Live balances may change as eligible transactions use it.

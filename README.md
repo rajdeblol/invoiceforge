@@ -126,9 +126,6 @@ See [the development guide](docs/DEVELOPMENT.md) for invoice setup, wallet compa
 
 New wallets need an allocation from the sponsor owner. Native signing requires unprefixed `eth_sign`; the app verifies the recovered signer. Wallets without that support can use the local signer. Private keys never enter the hosted app.
 
-## Current limitations
+## Review resources
 
-- Explorer source verification returns HTTP 403. The organizer's source/bytecode audit passed, and the exact inputs and independent comparison script are public.
-- This is a testnet demonstration. It uses tUSD and does not claim production readiness or a security audit of the full application.
-- The sponsor vault stays locked through judging. Live balances may change as eligible transactions use it.
-
+[Final sponsored proof pack](docs/SPONSORED_FINAL.md) · [Source and bytecode checks](docs/TRACK1_CHECKLIST.md) · [Development and deployment notes](docs/DEVELOPMENT.md)
