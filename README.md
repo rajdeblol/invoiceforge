@@ -137,6 +137,4 @@ npx tsx scripts/send.ts request.json
 
 Keep wallet packs and private keys outside the repository. The hosted app does not accept private keys. If submission returns an unresolved transaction hash, look up that hash before retrying.
 
-## Submission status
 
-The custom sponsored run and proof pack are complete. Explorer source verification still returns HTTP 403; the organizer independently approved the source/bytecode audit. Keep sponsor funds locked until judging finishes. Final form submission remains to be confirmed.
