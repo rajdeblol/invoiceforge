@@ -60,6 +60,15 @@ export async function identity() {
   if ((await client.getChainId()) !== 688689) throw Error("Wrong chain");
   const code = await client.getCode({ address: sponsor });
   if (!code) throw Error("Missing sponsor");
+  if (
+    sponsor.toLowerCase() !== "0x83703de5c96836f880b67b60d1da11092e942a47" ||
+    keccak256(code) !==
+      "0x99dbb6763c3d5e75e1dee95be13847e9ae5d4b8bcdbd9b950dbef26430d20369"
+  ) {
+    throw Error(
+      "This supplement is pinned to the audited v2 sponsor and runtime code hash",
+    );
+  }
   return {
     chainId: 688689,
     sponsor,
