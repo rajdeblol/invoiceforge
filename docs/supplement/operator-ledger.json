@@ -1,0 +1,195 @@
+{
+  "chainId": 688689,
+  "sponsor": "0x83703De5C96836f880B67b60D1DA11092E942A47",
+  "escrow": "0x15D28cB58d1531EA759FC6bF0447f261655Db3d3",
+  "runtimeCodeHash": "0x99dbb6763c3d5e75e1dee95be13847e9ae5d4b8bcdbd9b950dbef26430d20369",
+  "generatedAt": "2026-12-16T07:15:35.807Z",
+  "fromBlock": "34646503",
+  "toBlock": "34764606",
+  "lockedBalanceWei": "44998819973000000000",
+  "lockedPROS": "44.998819973",
+  "maxGasPriceWei": "2000000000",
+  "operationalFundingTargetWei": "45000000000000000000",
+  "distanceToFundingTargetWei": "-1180027000000000",
+  "waterLevelWei": null,
+  "waterLevelSource": "unknown; 45 PROS is a funding target, not an exact threshold",
+  "distanceToWaterLevelWei": null,
+  "users": [
+    {
+      "address": "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+      "creditWei": "7200000000000000",
+      "callsRemaining": "95",
+      "estimatedCreateCalls": "9",
+      "estimatedOtherCalls": "18"
+    },
+    {
+      "address": "0x9a7677Ce5Aa273ec9C74945797B42C5048D0f08f",
+      "creditWei": "8000000000000000",
+      "callsRemaining": "96",
+      "estimatedCreateCalls": "10",
+      "estimatedOtherCalls": "20"
+    }
+  ],
+  "rows": [
+    {
+      "hash": "0x655177056b1ec0e630e5349b4a82d2b5ee4bab52eb79ed64110f13443995ab03",
+      "block": "34687621",
+      "sender": "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+      "reservedWei": "800000000000000",
+      "actualSponsorFeeWei": "259599000000000",
+      "unusedReservationWei": "540401000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 0
+    },
+    {
+      "hash": "0x5a15c728cd08f5b4d6c13cb285f0ca75da7c990393da9d1c2d6efc6debc7dd6e",
+      "block": "34687632",
+      "sender": "0x9a7677Ce5Aa273ec9C74945797B42C5048D0f08f",
+      "reservedWei": "400000000000000",
+      "actualSponsorFeeWei": "130659000000000",
+      "unusedReservationWei": "269341000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 0
+    },
+    {
+      "hash": "0xca3d01afec2c1b5fdd6e82732c9b857654dd73574b7be5502bb7e2e4e7e03c7d",
+      "block": "34687644",
+      "sender": "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+      "reservedWei": "400000000000000",
+      "actualSponsorFeeWei": "78278000000000",
+      "unusedReservationWei": "321722000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 0
+    },
+    {
+      "hash": "0xa4e88afa76ef9466c0d1974161e92d827dc743a463d07366b6e72c9ba8a7b29a",
+      "block": "34687660",
+      "sender": "0x9a7677Ce5Aa273ec9C74945797B42C5048D0f08f",
+      "reservedWei": "400000000000000",
+      "actualSponsorFeeWei": "61145000000000",
+      "unusedReservationWei": "338855000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 0
+    },
+    {
+      "hash": "0xc59a7e6c631c598cbcf1d3e12b0f1e93d43ea9516abe33b3f83cd9ac93485792",
+      "block": "34687671",
+      "sender": "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+      "reservedWei": "400000000000000",
+      "actualSponsorFeeWei": "82117000000000",
+      "unusedReservationWei": "317883000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 1
+    },
+    {
+      "hash": "0x30a2f67b2b92a0ad128d88b90c0bf23185a4153d01ba3e8da1c4f58748008ac6",
+      "block": "34687683",
+      "sender": "0x9a7677Ce5Aa273ec9C74945797B42C5048D0f08f",
+      "reservedWei": "400000000000000",
+      "actualSponsorFeeWei": "83921000000000",
+      "unusedReservationWei": "316079000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 0
+    },
+    {
+      "hash": "0x6a2c27dcedaff65545e81eba23027976d0b69b196835d2dbd357afdc5d413e03",
+      "block": "34764476",
+      "sender": "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+      "reservedWei": "400000000000000",
+      "actualSponsorFeeWei": "50364000000000",
+      "unusedReservationWei": "349636000000000",
+      "receiptStatus": "reverted",
+      "nativeSponsored": true,
+      "logIndex": 0
+    },
+    {
+      "hash": "0xb0c98252551fcdcec265b522d51f2bf22b9c0d360153cdcb4c71114b91ecef49",
+      "block": "34764504",
+      "sender": "0x6921Fbb65Ad75D15264B6153feD86D439F284F87",
+      "reservedWei": "800000000000000",
+      "actualSponsorFeeWei": "216972000000000",
+      "unusedReservationWei": "583028000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 0
+    },
+    {
+      "hash": "0xe4d2edb65d888ba2466aa2b7d8d7206fb26b75ff93c3f8d4ff78c5a88aa720d1",
+      "block": "34764504",
+      "sender": "0x9a7677Ce5Aa273ec9C74945797B42C5048D0f08f",
+      "reservedWei": "800000000000000",
+      "actualSponsorFeeWei": "216972000000000",
+      "unusedReservationWei": "583028000000000",
+      "receiptStatus": "success",
+      "nativeSponsored": true,
+      "logIndex": 2
+    }
+  ],
+  "blockReconciliation": [
+    {
+      "block": "34687621",
+      "actualVaultDecreaseWei": "259599000000000",
+      "authorizedReceiptFeesWei": "259599000000000",
+      "reconciled": true
+    },
+    {
+      "block": "34687632",
+      "actualVaultDecreaseWei": "130659000000000",
+      "authorizedReceiptFeesWei": "130659000000000",
+      "reconciled": true
+    },
+    {
+      "block": "34687644",
+      "actualVaultDecreaseWei": "78278000000000",
+      "authorizedReceiptFeesWei": "78278000000000",
+      "reconciled": true
+    },
+    {
+      "block": "34687660",
+      "actualVaultDecreaseWei": "61145000000000",
+      "authorizedReceiptFeesWei": "61145000000000",
+      "reconciled": true
+    },
+    {
+      "block": "34687671",
+      "actualVaultDecreaseWei": "82117000000000",
+      "authorizedReceiptFeesWei": "82117000000000",
+      "reconciled": true
+    },
+    {
+      "block": "34687683",
+      "actualVaultDecreaseWei": "83921000000000",
+      "authorizedReceiptFeesWei": "83921000000000",
+      "reconciled": true
+    },
+    {
+      "block": "34764476",
+      "actualVaultDecreaseWei": "50364000000000",
+      "authorizedReceiptFeesWei": "50364000000000",
+      "reconciled": true
+    },
+    {
+      "block": "34764504",
+      "actualVaultDecreaseWei": "433944000000000",
+      "authorizedReceiptFeesWei": "433944000000000",
+      "reconciled": true
+    }
+  ],
+  "totals": {
+    "reservedWei": "4800000000000000",
+    "actualSponsorFeeWei": "1180027000000000",
+    "unusedReservationWei": "3619973000000000"
+  },
+  "limitations": [
+    "Estimates assume unchanged policy and selected gas ceiling at current cap.",
+    "Reservations are not refunded to wallet credit.",
+    "Per-block reconciliation aggregates same-block sponsored fees; unmatched vault movements remain explicit.",
+    "Direct willPay events are identified separately and do not prove registry payment."
+  ]
+}

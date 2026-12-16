@@ -133,3 +133,7 @@ The deployed escrow requires client approval after delivery and has no reject or
 ## Review resources
 
 [Final sponsored proof pack](docs/SPONSORED_FINAL.md) · [Source and bytecode checks](docs/TRACK1_CHECKLIST.md) · [Development and deployment notes](docs/DEVELOPMENT.md)
+
+## Operator supplement
+
+The [operator proof pack](docs/supplement/README.md) adds three fee outcomes on the audited v2 sponsor, two-wallet same-block inclusion, a receipt reconciliation ledger and a [small TypeScript integration walkthrough](docs/supplement/INTEGRATION.md). It lives on `proof/operator-supplement`; the original deployment and historical submission commits remain intact.

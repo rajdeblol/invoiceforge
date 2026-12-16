@@ -1,3 +1,4 @@
+import { OperatorLedger } from "./OperatorLedger";
 import { useEffect, useState } from "react";
 import { formatEther, formatGwei, parseAbi, getAddress } from "viem";
 import { atlantic } from "../sdk/state";
@@ -126,6 +127,7 @@ export function Pool({ refresh }: { refresh: () => void }) {
       <p>
         Create → fund → deliver → approve → release and refund completed with InvoiceForgeSponsor’s custom policy. The final proof pack includes receipts, quota snapshots and gas attribution.
       </p>
+      <OperatorLedger />
     </>
   );
 }
