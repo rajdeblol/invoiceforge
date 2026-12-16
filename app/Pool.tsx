@@ -85,7 +85,7 @@ export function Pool({ refresh }: { refresh: () => void }) {
           <div className="detail-summary">
             <div>
               <span>Locked balance</span>
-              <strong>{formatEther(data.locked)} PHRS</strong>
+              <strong>{formatEther(data.locked)} PROS</strong>
             </div>
             <div>
               <span>Max gas price</span>
