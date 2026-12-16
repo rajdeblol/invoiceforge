@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
-    "test": "forge test && vitest run"
+    "test": "forge test && vitest run",
+    "verify:all": "tsx scripts/verify-all.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

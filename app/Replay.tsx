@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import history from "../docs/evidence/invoice-selfpaid-lifecycle.json";
+import history from "../docs/evidence/invoice-sponsored-v2.json";
 import { Icon, type Section } from "./Workspace";
 
 const stages = [
@@ -57,7 +57,7 @@ function Folder({ step }: { step: number }) {
         <div className="document">
           <div className="paper-head">
             <Monogram />
-            INV – 0001
+            INV – 0002
           </div>
           <div className="paper-amount">
             100.00 <span>tUSD</span>
@@ -136,13 +136,12 @@ export function Replay({ go }: { go: (tab: Section) => void }) {
             Pharos Atlantic <i /> Testnet
           </div>
           <h1>
-            Milestone escrow
+            Gasless milestone escrow
             <br />
             <em>for freelancers.</em>
           </h1>
           <p>
-            Clients fund the project upfront. You get paid as each milestone is
-            approved.
+            Clients fund the project upfront. Eligible invoice actions use native Pharos sponsorship, so you can focus on delivering the work.
           </p>
           <div className="actions">
             <button onClick={() => go("create")}>
@@ -176,10 +175,16 @@ export function Replay({ go }: { go: (tab: Section) => void }) {
         </div>
         <Folder step={step} />
       </section>
+      <section className="hero-proof" aria-label="Recorded sponsored invoice results">
+        <div><strong>6</strong><span>Sponsored invoice actions</span></div>
+        <div><strong>0 <small>PROS</small></strong><span>User gas for these six actions</span></div>
+        <div><strong>100 <small>tUSD</small></strong><span>Funded into escrow</span></div>
+        <p>Recorded Invoice #2 · Mint and token approval were self-paid setup. <button className="proofLink" onClick={() => go("judge")}>Verify the receipts ↗</button></p>
+      </section>
       <section id="replay" aria-label="Payment replay">
         <div className="replay-header">
           <h2>Payment replay</h2>
-          <span>Invoice #0001 · Self-paid gas</span>
+          <span>Invoice #0002 · 6 sponsored actions</span>
           <button className="proofLink" onClick={() => go("judge")}>
             Judge review <Icon name="arrow" />
           </button>

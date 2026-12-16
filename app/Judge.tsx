@@ -1,3 +1,4 @@
+import {ReviewReport} from "./ReviewReport";
 import {useState} from "react";
 import {parseUnits,formatEther} from "viem";
 import history from "../docs/evidence/invoice-sponsored-v2.json";
@@ -37,6 +38,7 @@ export default function Judge(){
  }
  return <div className="judge-panel">
  <div className="alertbar">Custom sponsored lifecycle complete. Organizer source audit passed. Explorer verification badge remains unavailable.</div>
+ <ReviewReport/>
  <section><h2>Review InvoiceForge in 90 seconds</h2><p>Start with the film, inspect a boundary, then verify the receipts against Atlantic.</p><video controls playsInline preload="metadata" poster="/demo/poster.jpg" style={{width:"100%",borderRadius:12}}><source src="/demo/invoiceforge.mp4" type="video/mp4"/><track kind="captions" src="/demo/captions.vtt" srcLang="en" label="English" default/></video></section>
  <section><h2>Requirement → implementation → proof</h2>{checks.map(([title,status,code,proof])=><article className="proof-reference" key={title}><h3>{title}</h3><p>{status}</p><div className="actions"><a href={repo+code}>Source ↗</a><a href={repo+proof}>Evidence ↗</a></div></article>)}<p>Reproduce locally</p><pre>npm ci{"\n"}npm test{"\n"}forge build{"\n"}node scripts/verify-deployment.mjs{"\n"}node scripts/check-sponsor.mjs{"\n"}node scripts/verify-sponsored.mjs</pre><a href={repo+"docs/TRACK1_CHECKLIST.md"}>Full checklist and fork-test command ↗</a></section>
  <section><span className="badge neutral">Operator supplement · Same audited v2</span><h2>Three fee outcomes, one payer</h2>

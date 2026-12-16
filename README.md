@@ -175,5 +175,9 @@ The [operator proof pack](docs/supplement/README.md) and [integration walkthroug
 3. **Verify a receipt.** Select a recorded invoice action and click **Verify receipt** to check canonical inclusion, execution, fees and available gas-payer evidence against Atlantic RPC.
 4. **Inspect readiness.** The live panel reads the vault balance, cap and pending withdrawal, and simulates a sample invoice call.
 
-No wallet or private key is needed to review the project. The dashboard's separate **Watch replay** feature follows the earlier self-paid invoice; the judge page links the final sponsored run.
+No wallet or private key is needed to review the project. The dashboard’s **Watch replay** follows sponsored Invoice #2. Judge Review provides one-click verification of 16 checks, including four clearly labelled historical policy simulations; missing RPC data is shown as unavailable.
 
+
+The hosted verification report can be downloaded as JSON. Its Protection Lab checks the exact gas/price caps, one unit above each cap, and a wrong selector at block 34687620. A passing positive control is required before a negative simulation is reported as passed. These simulations do not broadcast transactions or measure quota changes.
+
+Run the same 16 checks without a browser using `npm run verify:all`. A mismatch or unavailable check produces a nonzero exit code.

@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   createPublicClient,
@@ -7,9 +8,8 @@ import {
   keccak256,
   type Address,
 } from "viem";
-export const deployment = JSON.parse(
-  fs.readFileSync("deployments.json", "utf8"),
-);
+import deployment from "../../deployments.json";
+export { deployment };
 export const sponsor = getAddress(deployment.InvoiceForgeSponsor),
   target = getAddress(deployment.InvoiceEscrow);
 export const registry = "0x6971878d08a820dcd2ac83a879752788ade4f6c5" as Address;
@@ -35,18 +35,22 @@ export const json = (v: unknown) =>
 export function save(path: string, value: unknown) {
   fs.writeFileSync(path, json(value) + "\n");
 }
-export async function snapshot(sender: Address, blockNumber: bigint) {
+export async function snapshot(
+  sender: Address,
+  blockNumber: bigint,
+  rpc = client,
+) {
   const [balance, nonce, user, vault] = await Promise.all([
-    client.getBalance({ address: sender, blockNumber }),
-    client.getTransactionCount({ address: sender, blockNumber }),
-    client.readContract({
+    rpc.getBalance({ address: sender, blockNumber }),
+    rpc.getTransactionCount({ address: sender, blockNumber }),
+    rpc.readContract({
       address: sponsor,
       abi,
       functionName: "users",
       args: [sender],
       blockNumber,
     }),
-    client.readContract({
+    rpc.readContract({
       address: registry,
       abi,
       functionName: "lockedBalanceOf",
@@ -56,16 +60,16 @@ export async function snapshot(sender: Address, blockNumber: bigint) {
   ]);
   return { blockNumber, balance, nonce, credit: user[1], used: user[3], vault };
 }
-export async function identity() {
-  if ((await client.getChainId()) !== 688689) throw Error("Wrong chain");
-  const code = await client.getCode({ address: sponsor });
+export async function identity(rpc = client) {
+  if ((await rpc.getChainId()) !== 688689) throw Error("Wrong chain");
+  const code = await rpc.getCode({ address: sponsor });
   if (!code) throw Error("Missing sponsor");
   if (
     sponsor.toLowerCase() !== "0x83703de5c96836f880b67b60d1da11092e942a47" ||
     keccak256(code) !==
       "0x99dbb6763c3d5e75e1dee95be13847e9ae5d4b8bcdbd9b950dbef26430d20369"
   ) {
-    throw Error(
+    assert.fail(
       "This supplement is pinned to the audited v2 sponsor and runtime code hash",
     );
   }
