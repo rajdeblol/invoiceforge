@@ -12,8 +12,8 @@ Checked on 16 December 2026 against Atlantic chain 688689.
 - Full operator scan through block 34764606 found nine authorizations and reconciled all eight relevant blocks.
 - Changed files were checked against the local team keys; none were present.
 
-The supplement branch starts at `81346eb4b141c8acb2a1f432e73fdf3ad1b3b803`. Contracts and `deployments.json` have no changes from that base. `main` remains at that commit. The organizer's audit referenced `b77de65`; the sponsor's current runtime hash is pinned by the operator scripts.
+The supplement branch starts at `81346eb4b141c8acb2a1f432e73fdf3ad1b3b803`. Contracts and `deployments.json` have no changes from that base. That was the frozen base during supplement validation; the user subsequently authorized merging the supplement into `main`. The organizer's audit referenced `b77de65`; the sponsor's current runtime hash is pinned by the operator scripts.
 
 The 20-minute integration walkthrough is a target for a new developer, not a measured usability result. Same-block receipts do not establish parallel scheduling. The saved admission error cannot be independently regenerated with a read-only RPC request; its hash remains absent and its recorded block states are checked.
 
-The separate clean checkout also passed the production build. Browser review confirmed the supplement cards, live A/B capacity, saved reservation/fee totals and working Quota navigation. The preview deployment uses the project’s existing Vercel login protection; the GitHub proof pack is public.
+The separate clean checkout also passed the production build. Browser review confirmed the supplement cards, live A/B capacity, saved reservation/fee totals and working Quota navigation. The initial preview used Vercel login protection. The user subsequently authorized production deployment from `main`; the GitHub proof pack is public.

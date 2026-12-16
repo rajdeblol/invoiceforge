@@ -2,7 +2,7 @@
 
 This supplement keeps the audited InvoiceForgeSponsor at `0x83703De5C96836f880B67b60D1DA11092E942A47` and the original escrow. It adds scripts, observations and a pool view. No contract was deployed, reconfigured or withdrawn.
 
-The branch starts at `81346eb`. The organizer's bytecode audit referenced `b77de65`. The exact commit entered in the submission form is not available to these scripts; neither historical commit is rewritten. Sponsor runtime code hash remains `0x99dbb6763c3d5e75e1dee95be13847e9ae5d4b8bcdbd9b950dbef26430d20369`.
+The supplement was developed from `81346eb` and is now merged into `main`. The organizer's bytecode audit referenced `b77de65`. The exact commit entered in the submission form is not available to these scripts; neither historical commit is rewritten. Sponsor runtime code hash remains `0x99dbb6763c3d5e75e1dee95be13847e9ae5d4b8bcdbd9b950dbef26430d20369`.
 
 ## Three outcomes on our v2 sponsor
 

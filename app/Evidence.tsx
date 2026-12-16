@@ -86,7 +86,7 @@ export default function Evidence() {
         <h2>Phase 0 · Native 0x53 sponsorship</h2>
         <p>
           ChallengeSponsor paid for B on the reference app. The two declined
-          requests left wallet quotas intact. Figures are in PHRS.
+          requests left wallet quotas intact. Figures are in PROS.
         </p>
         {heading}
         {checks.map(([title, result, r]) =>
@@ -130,7 +130,7 @@ export default function Evidence() {
           <h3>Why preflight matters</h3>
           <p>
             A’s failed call spent{" "}
-            {amount(ledger.aRevertStep.forensics.actualGasFeeWei)} PHRS in
+            {amount(ledger.aRevertStep.forensics.actualGasFeeWei)} PROS in
             sponsor gas. B’s allowance stayed independent. InvoiceForge
             simulates the call before signing to catch predictable failures.
             This receipt shows the risk, not a preflight rejection.
@@ -141,7 +141,7 @@ export default function Evidence() {
         <h2>InvoiceForge · Payment receipts</h2>
         <p>
           Both participants paid their own gas. The invoice sponsor’s wallet
-          credits stayed unchanged. Amounts below are in PHRS.
+          credits stayed unchanged. Amounts below are in PROS.
         </p>
         <div className="actions setup">
           Setup receipts

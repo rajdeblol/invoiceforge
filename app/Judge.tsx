@@ -41,11 +41,11 @@ export default function Judge(){
  <section><h2>Requirement → implementation → proof</h2>{checks.map(([title,status,code,proof])=><article className="proof-reference" key={title}><h3>{title}</h3><p>{status}</p><div className="actions"><a href={repo+code}>Source ↗</a><a href={repo+proof}>Evidence ↗</a></div></article>)}<p>Reproduce locally</p><pre>npm ci{"\n"}npm test{"\n"}forge build{"\n"}node scripts/verify-deployment.mjs{"\n"}node scripts/check-sponsor.mjs{"\n"}node scripts/verify-sponsored.mjs</pre><a href={repo+"docs/TRACK1_CHECKLIST.md"}>Full checklist and fork-test command ↗</a></section>
  <section><span className="badge neutral">Operator supplement · Same audited v2</span><h2>Three fee outcomes, one payer</h2>
  <div className="features">
- <article><h3>Rejected before inclusion</h3><p>Price above the registry cap. No receipt found; recorded nonce, native balance and credit remained unchanged.</p><a href="https://github.com/rajdeblol/invoiceforge/blob/proof/operator-supplement/docs/supplement/fee-outcomes.json">Admission observation ↗</a></article>
+ <article><h3>Rejected before inclusion</h3><p>Price above the registry cap. No receipt found; recorded nonce, native balance and credit remained unchanged.</p><a href="https://github.com/rajdeblol/invoiceforge/blob/main/docs/supplement/fee-outcomes.json">Admission observation ↗</a></article>
  <article><h3>Policy declined · Sender paid</h3><p>Disallowed selector. Included failure; wallet credit and sponsor vault unchanged.</p><a href="https://atlantic.pharosscan.xyz/tx/0xa681db6ff39a300898d8a144e59dab6f5d7eedf6752ed4e3ed9fdf3f1d36ab37">View receipt ↗</a></article>
  <article><h3>Target reverted · Sponsor paid</h3><p>Allowed selector, invalid invoice. Sponsor paid the actual fee; reserved credit remained deducted.</p><a href="https://atlantic.pharosscan.xyz/tx/0x6a2c27dcedaff65545e81eba23027976d0b69b196835d2dbd357afdc5d413e03">View receipt ↗</a></article>
  </div><p>Two successful wallets also shared block 34764504. This confirms same-block inclusion; parallel scheduling was not measured.</p>
- <a href="https://github.com/rajdeblol/invoiceforge/blob/proof/operator-supplement/docs/supplement/README.md">Read and reproduce the supplement ↗</a>
+ <a href="https://github.com/rajdeblol/invoiceforge/blob/main/docs/supplement/README.md">Read and reproduce the supplement ↗</a>
  <pre>npx tsx scripts/operator/verify-outcomes.ts{ "\n" }npx tsx scripts/operator/verify-same-block.ts{ "\n" }npx tsx scripts/operator/ledger.ts</pre></section>
  <Playground/>
  <section><h2>Verify recorded transactions</h2><p>These invoice actions used v2 sponsorship. Verification reads current RPC data; uncertain gas attribution remains unverified.</p>

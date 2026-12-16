@@ -5,7 +5,7 @@ Allow about 20 minutes for the walkthrough. This is an integration target, not a
 ## 1. Install and inspect
 
 ```sh
-git clone --branch proof/operator-supplement https://github.com/rajdeblol/invoiceforge.git
+git clone https://github.com/rajdeblol/invoiceforge.git
 cd invoiceforge
 npm ci
 ```

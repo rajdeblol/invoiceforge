@@ -4,7 +4,7 @@
 
 A client deposits the project payment upfront. The freelancer delivers each milestone, the client approves it, and either participant can release the approved amount. InvoiceForge covers eligible transaction fees while giving the sponsor control over who can spend its gas budget.
 
-[Live app](https://invoiceforge-mu.vercel.app/) · [Judge review](https://invoiceforge-mu.vercel.app/#judge) · [Sponsored receipts](docs/SPONSORED_FINAL.md) · [30-second demo](https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4)
+[Live app](https://invoiceforge-mu.vercel.app/) · [Judge review](https://invoiceforge-mu.vercel.app/#judge) · [Sponsored receipts](docs/SPONSORED_FINAL.md) · [Operator proof pack](docs/supplement/README.md)
 
 ## A complete payment, on-chain
 
@@ -22,16 +22,44 @@ Minting tUSD and approving the escrow were separate, self-paid setup transaction
 
 The organizer approved the v2 source/deployed-bytecode match at commit [b77de65](https://github.com/rajdeblol/invoiceforge/tree/b77de65) and [funded its registry vault with 45 PROS](https://atlantic.pharosscan.xyz/tx/0x1fb814372f34308b383a3493bf10ad75c71c593b257e07a9346dcaf052ddc6c3). The vault uses a 2 gwei cap.
 
-## Review it in 90 seconds
+## Three fee outcomes on the same v2 sponsor
 
-[![Watch the 30-second InvoiceForge motion demo](public/demo/poster.jpg)](https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4)
+| Check | Observed result | Proof |
+| --- | --- | --- |
+| Gas price above the registry cap | Rejected before inclusion; no receipt found, recorded nonce and balances unchanged | [Captured RPC error and snapshots](docs/supplement/fee-outcomes.json) |
+| Disallowed selector | Included failure; sender paid 0.000028318 PROS, quota and vault unchanged | [Block 34764465](https://atlantic.pharosscan.xyz/tx/0xa681db6ff39a300898d8a144e59dab6f5d7eedf6752ed4e3ed9fdf3f1d36ab37) |
+| Allowed call that reverts | Sponsor paid 0.000050364 PROS; 0.0004 PROS reservation remained deducted | [Block 34764476](https://atlantic.pharosscan.xyz/tx/0x6a2c27dcedaff65545e81eba23027976d0b69b196835d2dbd357afdc5d413e03) |
 
-1. **Watch the film.** A silent, captioned overview of the payment flow and sponsor protections.
-2. **Try a boundary.** In [Judge Review](https://invoiceforge-mu.vercel.app/#judge), select **Exact credit**, then **Reservation 1 wei over credit**. This is a labelled local simulation.
-3. **Verify a receipt.** Select a recorded invoice action and click **Verify receipt** to check canonical inclusion, execution, fees and available gas-payer evidence against Atlantic RPC.
-4. **Inspect readiness.** The live panel reads the vault balance, cap and pending withdrawal, and simulates a sample invoice call.
+The included failures are intentional negative tests. The admission error is a recorded RPC observation; the read-only verifier checks absent inclusion and historical snapshots rather than claiming to recreate that response.
 
-No wallet or private key is needed to review the project. The dashboard's separate **Watch replay** feature follows the earlier self-paid invoice; the judge page links the final sponsored run.
+## Two wallets, block 34764504
+
+[Wallet A](https://atlantic.pharosscan.xyz/tx/0xb0c98252551fcdcec265b522d51f2bf22b9c0d360153cdcb4c71114b91ecef49) and [Wallet B](https://atlantic.pharosscan.xyz/tx/0xe4d2edb65d888ba2466aa2b7d8d7206fb26b75ff93c3f8d4ff78c5a88aa720d1) each completed a sponsored invoice creation in **block 34764504**. These receipts prove same-block inclusion. They do not establish parallel scheduling; the escrow writes a shared invoice counter.
+
+## Reproduce the proof and operator ledger
+
+Use Node.js 22+. These commands require no private key and send no transactions:
+
+```sh
+git clone https://github.com/rajdeblol/invoiceforge.git
+cd invoiceforge
+npm ci
+node scripts/verify-sponsored.mjs
+npx tsx scripts/operator/verify-outcomes.ts
+npx tsx scripts/operator/verify-same-block.ts
+npx tsx scripts/operator/ledger.ts
+```
+
+The ledger scans `Authorized` events, checks canonical receipts and reconciles aggregate fees against registry movements per block. The [recorded report](docs/supplement/operator-ledger.json), through block **34764606**, contains **9 authorizations across 8 reconciled blocks**:
+
+| Accounting | PROS |
+| --- | ---: |
+| Reserved wallet credit | 0.0048 |
+| Actual sponsor gas expenditure | 0.001180027 |
+| Unused reservation retained against wallet credit | 0.003619973 |
+| Recorded registry balance | 44.998819973 |
+
+Wallet credit, configured authorization budget and registry funds are separate quantities. The organizer's 45 PROS funding target is not presented as an exact admission water level. Full methodology and limits are in the [operator proof pack](docs/supplement/README.md).
 
 ## What protects the sponsor?
 
@@ -136,4 +164,16 @@ The deployed escrow requires client approval after delivery and has no reject or
 
 ## Operator supplement
 
-The [operator proof pack](docs/supplement/README.md) adds three fee outcomes on the audited v2 sponsor, two-wallet same-block inclusion, a receipt reconciliation ledger and a [small TypeScript integration walkthrough](docs/supplement/INTEGRATION.md). It lives on `proof/operator-supplement`; the original deployment and historical submission commits remain intact.
+The [operator proof pack](docs/supplement/README.md) and [integration walkthrough](docs/supplement/INTEGRATION.md) are included in `main`. The audited contracts and deployment addresses remain unchanged.
+
+## Film and local playground
+
+[![Watch the 30-second InvoiceForge motion demo](public/demo/poster.jpg)](https://invoiceforge-mu.vercel.app/demo/invoiceforge.mp4)
+
+1. **Watch the film.** A silent, captioned overview of the payment flow and sponsor protections.
+2. **Try a boundary.** In [Judge Review](https://invoiceforge-mu.vercel.app/#judge), select **Exact credit**, then **Reservation 1 wei over credit**. This is a labelled local simulation.
+3. **Verify a receipt.** Select a recorded invoice action and click **Verify receipt** to check canonical inclusion, execution, fees and available gas-payer evidence against Atlantic RPC.
+4. **Inspect readiness.** The live panel reads the vault balance, cap and pending withdrawal, and simulates a sample invoice call.
+
+No wallet or private key is needed to review the project. The dashboard's separate **Watch replay** feature follows the earlier self-paid invoice; the judge page links the final sponsored run.
+

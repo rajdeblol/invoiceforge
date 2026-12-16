@@ -18,6 +18,8 @@ The final v2 sponsor completed create, fund, deliver, approve, release and refun
 
 ## Proof links
 
+- Operator supplement (three v2 fee outcomes, same-block pair, ledger): https://github.com/rajdeblol/invoiceforge/blob/main/docs/supplement/README.md
+
 - Final sponsored lifecycle: https://github.com/rajdeblol/invoiceforge/blob/main/docs/SPONSORED_FINAL.md
 - Source match and exit checklist: https://github.com/rajdeblol/invoiceforge/blob/main/docs/TRACK1_CHECKLIST.md
 - Phase 0 and prior self-paid flow: https://github.com/rajdeblol/invoiceforge/blob/main/docs/SUBMISSION_PROOF.md
@@ -31,7 +33,7 @@ The organizer approved the source/deployed-bytecode audit at commit b77de65 and 
 
 ## Review flow
 
-Watch the 30-second film, test exact-credit and one-wei-over cases in the local playground, verify a recorded receipt against RPC, then inspect the live pool and sample preflight.
+Verify the six sponsored lifecycle receipts, the three v2 fee outcomes and the two-wallet inclusion in block 34764504, then reproduce the operator ledger. The film and labelled local playground provide optional context.
 
 The playground is explicitly a simulation. It does not broadcast transactions or guarantee admission. The film is a silent motion explainer with captions.
 

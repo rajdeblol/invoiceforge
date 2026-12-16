@@ -33,7 +33,7 @@ import sponsorAbi from "../sdk/InvoiceForgeSponsor.json";
 const chain = defineChain({
   id: 688689,
   name: "Pharos Atlantic",
-  nativeCurrency: { name: "PHRS", symbol: "PHRS", decimals: 18 },
+  nativeCurrency: { name: "PROS", symbol: "PROS", decimals: 18 },
   rpcUrls: { default: { http: ["https://atlantic.dplabs-internal.com"] } },
   testnet: true,
 });
@@ -703,7 +703,7 @@ export default function Page() {
                   <span className={"badge " + (low ? "waiting" : "positive")}>
                     {low ? "Low allowance" : "Credit available"}
                   </span>
-                  <h3>{formatUnits(quota.credit, 18)} PHRS remaining</h3>
+                  <h3>{formatUnits(quota.credit, 18)} PROS remaining</h3>
                   <p>
                     {String(quota.used)} of {String(quota.limit)} calls used
                     this allocation · Each wallet has a separate limit.

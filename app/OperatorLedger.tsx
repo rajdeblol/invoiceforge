@@ -156,7 +156,7 @@ export function OperatorLedger() {
         above are live.
       </p>
       <p>
-        <a href="https://github.com/rajdeblol/invoiceforge/blob/proof/operator-supplement/docs/supplement/README.md">
+        <a href="https://github.com/rajdeblol/invoiceforge/blob/main/docs/supplement/README.md">
           Open the operator proof pack ↗
         </a>{" "}
         for actual fees, reserved credit and block-level vault reconciliation.
